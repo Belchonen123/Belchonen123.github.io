@@ -344,7 +344,7 @@ export const cases = [
     slug: "actualizer", name: "Actualizer", kind: "AI virtual workers", shot: "actualizer", host: "actualizer",
     live: "https://ai-virtual-workers-platform.vercel.app", code: GH + "Ai-Virtual-Workers-Platform",
     lede: "Describe a job in plain English and an AI worker does it: a voice worker makes the phone call, a browser worker carries out the task on a website. You watch it happen live, and the result comes back as structured fields.",
-    stack: ["Next.js 16", "React 19", "Convex", "Claude", "Retell", "Browser Use", "Fly.io", "Resend", "Twilio / Telnyx SMS"],
+    stack: ["Next.js 16", "React 19", "Convex", "Claude", "Retell", "Browser Use Cloud", "Resend", "Twilio / Telnyx SMS"],
     meta: [
       { k: "Backend", v: "37 tables", s: "about 295 Convex functions" },
       { k: "Tests", v: "46 cases", s: "11 Vitest files on the library code" },
@@ -354,7 +354,7 @@ export const cases = [
     problemTitle: "Most office work is a phone call or a web form.",
     problem: [
       "Confirming an appointment, checking insurance, chasing a missing document: small jobs that eat a coordinator's day. Each one is a call or a few clicks on someone else's website.",
-      "Actualizer turns those into workers you set up once. A voice worker builds its own phone agent from your description the first time it is used. A browser worker runs on a separate service and reports each step with a screenshot. Either way the run is a task you can watch, review and export.",
+      "Actualizer turns those into workers you set up once. A voice worker builds its own phone agent from your description the first time it is used. A browser worker runs in a cloud browser and reports what it found. Either way the run is a task you can watch, review and export.",
     ],
     hardTitle: "Real-time systems lie to you twice.",
     hard: [
@@ -373,7 +373,7 @@ export const cases = [
         { id: "claude", t: "Claude", s: "structured fields", c: 2, r: 1 },
         { id: "tasks", t: "Tasks table", s: "voice and browser", c: 1, r: 1, key: true },
         { id: "live", t: "Live view", s: "reactive query", c: 0, r: 1 },
-        { id: "runner", t: "Browser runner", s: "Browser Use on Fly.io", c: 1, r: 2 },
+        { id: "runner", t: "Browser runner", s: "Browser Use Cloud", c: 1, r: 2 },
       ],
       edges: [["ui", "act"], ["act", "retell"], ["retell", "hook"], ["hook", "ingest"], ["ingest", "claude", "on finish"], ["claude", "tasks"], ["tasks", "live"], ["runner", "tasks", "steps"]],
     },
@@ -381,7 +381,7 @@ export const cases = [
       "<b>Start.</b> A run is started from the dashboard or the REST API and saved as a queued task.",
       "<b>Call.</b> For a voice worker, the action creates the phone agent if it does not exist yet, then places the call with the task id attached.",
       "<b>Listen.</b> Each signed webhook is verified, merged into the live transcript, and moves the task from queued to in progress to done.",
-      "<b>Browse.</b> For a browser worker, the job goes to a runner on Fly.io, which sends back a screenshot and its reasoning at every step.",
+      "<b>Browse.</b> For a browser worker, the job runs in a cloud browser on Browser Use, and the result comes back when it finishes.",
       "<b>Extract.</b> When a run finishes, Claude pulls the fields you asked for out of the transcript or result.",
       "<b>Deliver.</b> The fields land in the built-in CRM and go out to your systems by webhook.",
     ],
@@ -391,7 +391,7 @@ export const cases = [
       { n: "46", l: "automated test cases" },
       { n: "5", l: "delivery attempts before a webhook is marked failed" },
     ],
-    note: "Honest status: this is a prototype for one workspace, without user accounts or CI. The tests cover library helpers, not the backend functions. When the browser runner is not configured, the demo plays a scripted simulation.",
+    note: "Honest status: this is a prototype for one workspace, without user accounts or CI. The tests cover library helpers, not the backend functions.",
     shots: [
       { file: "actualizer-steps", cap: "From template to live run", path: "/" },
       { file: "actualizer-demo", cap: "Interactive demo page", path: "/demo" },
