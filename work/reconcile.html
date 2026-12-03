@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconcile — case study · Ben Tzion Elchonen</title>
+<meta name="description" content="Payroll for Medicaid home-care agencies, built around one rule: an hour is only paid if a verified visit and a valid authorization stand behind it. Every run posts to a double-entry ledger and leaves an audit trail.">
+<link rel="canonical" href="https://belchonen123.github.io/work/reconcile.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reconcile — case study">
+<meta property="og:description" content="Payroll for Medicaid home-care agencies, built around one rule: an hour is only paid if a verified visit and a valid authorization stand behind it. Every run posts to a double-entry ledger and leaves an audit trail.">
+<meta property="og:image" content="https://belchonen123.github.io/assets/shots/caremanager.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23ff6a3d'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the case study</a>
+
+<header class="nav">
+  <a class="brand" href="../index.html">Ben Tzion Elchonen</a>
+  <nav aria-label="Sections">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#games">Games</a>
+    <a href="../index.html#more">More</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <div class="nav-end">
+    <button class="theme" type="button" aria-label="Switch color theme"><span aria-hidden="true"></span></button>
+    <a class="btn small" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="cs-hero">
+    <a class="crumb" href="../index.html#work">← Selected work</a>
+    <h1>Reconcile</h1>
+    <p class="eyebrow"><span class="dot"></span> Case study 06 · Payroll + ledger SaaS</p>
+    <p class="hero-lede" style="margin-top:22px">Payroll for Medicaid home-care agencies, built around one rule: an hour is only paid if a verified visit and a valid authorization stand behind it. Every run posts to a double-entry ledger and leaves an audit trail.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://caremanager-pro.vercel.app" target="_blank" rel="noopener">Open it live ↗</a>
+      
+    </div>
+    <dl class="cs-meta"><div><dt>Tests</dt><dd>119 cases<small>24 files: money, ledger, reconciliation, tenancy</small></dd></div><div><dt>CI</dt><dd>Configured<small>typecheck, tests, build, secret scan</small></dd></div><div><dt>Backend</dt><dd>23 tables<small>about 90 Convex functions</small></dd></div><div><dt>Status</dt><dd>Simulated payroll<small>no money moves; taxes are placeholder estimates</small></dd></div></dl>
+  </section>
+
+  <div class="cs-shot"><button type="button" class="browser" data-zoom="../assets/shots/caremanager.webp" data-caption="Reconcile, home page" aria-label="Enlarge screenshot: Reconcile, home page"><div class="browser-bar"><i></i><i></i><i></i><span>reconcile</span></div><img src="../assets/shots/caremanager.webp" alt="Screenshot: Reconcile, home page" width="1440" height="900" decoding="async"></button></div>
+
+  <div id="story">
+  <section class="cs-block reveal"><header><p class="eyebrow">01 · The problem</p><h2>Paying for a visit Medicaid will not reimburse.</h2></header><div class="cs-body"><p>A home-care agency pays caregivers by the hour and is reimbursed by Medicaid per authorized unit. When a visit falls outside an authorization, or its electronic visit verification is missing, the agency has already paid for an hour it will never be reimbursed for.</p><p>Reconcile checks every visit against the client's authorization before payroll is drafted. Whatever does not match becomes an exception that a person has to resolve, with a written reason.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">02 · What was hard</p><h2>Money software is mostly invariants.</h2></header><div class="cs-body"><ol class="hard"><li><span>A</span><div><h3>A ledger that cannot go out of balance</h3><p>Every journal entry needs at least two lines, whole-cent amounts, and debits equal to credits. Entries are append-only, and corrections are reversals, not edits. Cached balances are checked against balances recomputed from the lines.</p></div></li><li><span>B</span><div><h3>No floating-point money</h3><p>All amounts are integer cents. Splitting a total across people or accounts goes through an allocation function that hands out the leftover cent deterministically, so nothing is lost to rounding.</p></div></li><li><span>C</span><div><h3>Safe to retry, safe between tenants</h3><p>Payroll submission, ledger posting and audit writes carry deterministic idempotency keys, so a retry cannot post twice. Every function checks the caller's organization, and asking for another agency's record returns not found.</p></div></li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">03 · How it works</p><h2>From a visit file to a locked pay period.</h2></header><div class="cs-body"><div class="diagram"><svg viewBox="0 0 850 214" role="img" aria-label="Architecture diagram of Reconcile. The numbered steps below describe the same flow."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="edge" d="M192 53H229" marker-end="url(#arr)"/><path class="edge" d="M404 53H441" marker-end="url(#arr)"/><path class="edge" d="M616 53H653" marker-end="url(#arr)"/><path class="edge" d="M743 84V125" marker-end="url(#arr)"/><rect class="edge-bg" x="714.25" y="95.5" width="57.5" height="18" rx="4"/><text class="edge-l" x="743" y="108" text-anchor="middle">payable</text><path class="edge" d="M658 161H621" marker-end="url(#arr)"/><path class="edge" d="M446 161H409" marker-end="url(#arr)"/><path class="edge" d="M234 161H197" marker-end="url(#arr)"/><g class="node"><rect x="22" y="22" width="170" height="62" rx="10"/><text class="t" x="107" y="49" text-anchor="middle">Visit file</text><text class="s" x="107" y="67" text-anchor="middle">EVV CSV adapter</text></g><g class="node"><rect x="234" y="22" width="170" height="62" rx="10"/><text class="t" x="319" y="49" text-anchor="middle">Import</text><text class="s" x="319" y="67" text-anchor="middle">upsert by visit id</text></g><g class="node key"><rect x="446" y="22" width="170" height="62" rx="10"/><text class="t" x="531" y="49" text-anchor="middle">Reconciliation</text><text class="s" x="531" y="67" text-anchor="middle">visit vs authorization</text></g><g class="node"><rect x="658" y="22" width="170" height="62" rx="10"/><text class="t" x="743" y="49" text-anchor="middle">Exceptions</text><text class="s" x="743" y="67" text-anchor="middle">override needs a reason</text></g><g class="node"><rect x="658" y="130" width="170" height="62" rx="10"/><text class="t" x="743" y="157" text-anchor="middle">Draft payroll</text><text class="s" x="743" y="175" text-anchor="middle">minutes to cents</text></g><g class="node"><rect x="446" y="130" width="170" height="62" rx="10"/><text class="t" x="531" y="157" text-anchor="middle">Submit run</text><text class="s" x="531" y="175" text-anchor="middle">idempotent, locks period</text></g><g class="node"><rect x="234" y="130" width="170" height="62" rx="10"/><text class="t" x="319" y="157" text-anchor="middle">Ledger</text><text class="s" x="319" y="175" text-anchor="middle">balanced entry</text></g><g class="node"><rect x="22" y="130" width="170" height="62" rx="10"/><text class="t" x="107" y="157" text-anchor="middle">Audit log</text><text class="s" x="107" y="175" text-anchor="middle">append-only</text></g></svg></div><p class="diagram-note">Swipe the diagram sideways to see all of it.</p><ol class="steps"><li><b>Map.</b> Each visit source gets a saved column mapping; an AI helper proposes it and a person confirms.</li><li><b>Import.</b> Visits are written as time entries. Importing the same visit again updates it.</li><li><b>Reconcile.</b> Each visit is checked for an active authorization on that date, the right service code and remaining units.</li><li><b>Resolve.</b> Failures become exceptions. An admin can override or exclude one, and must say why.</li><li><b>Draft.</b> Payable minutes are totaled per employee into cents.</li><li><b>Submit.</b> The run posts wages, taxes payable and net pay as one balanced entry, then locks the period.</li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">04 · Evidence</p><h2>What you can check.</h2></header><div class="cs-body"><ul class="evidence"><li><b>119</b><span>automated test cases in 24 files</span></li><li><b>51</b><span>commits</span></li><li><b>23</b><span>Convex tables, each record scoped to an organization</span></li><li><b>0</b><span>floating-point money: amounts are integer cents</span></li></ul><div class="tags" style="margin-top:20px"><span>Next.js 16</span><span>React 19</span><span>Convex</span><span>Clerk</span><span>Vitest</span><span>convex-test</span><span>GitHub Actions</span><span>Claude</span></div><p class="honest">Honest status: this is the accounting core, not a working payroll provider. Tax figures are flat placeholder estimates marked as simulated, direct deposit is not built, and no bank or payroll API is connected. The source is not public yet.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">05 · Screens</p><h2>From the live app.</h2></header><div class="cs-body"><div class="gallery"><figure><button type="button" class="browser" data-zoom="../assets/work/reconcile-features.webp" data-caption="Reconcile: Feature and pricing sections" aria-label="Enlarge screenshot: Reconcile: Feature and pricing sections"><div class="browser-bar"><i></i><i></i><i></i><span>reconcile/</span></div><img src="../assets/work/reconcile-features.webp" alt="Screenshot: Reconcile: Feature and pricing sections" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>Feature and pricing sections</figcaption></figure><figure><button type="button" class="browser" data-zoom="../assets/work/reconcile-about.webp" data-caption="Reconcile: About section" aria-label="Enlarge screenshot: Reconcile: About section"><div class="browser-bar"><i></i><i></i><i></i><span>reconcile/</span></div><img src="../assets/work/reconcile-about.webp" alt="Screenshot: Reconcile: About section" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>About section</figcaption></figure></div></div></section>
+  </div>
+
+  <nav class="cs-next" aria-label="Next case study">
+    <a href="actualizer.html"><small>Next case study</small><b>Actualizer →</b></a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> Ben Tzion Elchonen</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <button type="button" class="lightbox-close" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script src="../case.js"></script>
+</body>
+</html>

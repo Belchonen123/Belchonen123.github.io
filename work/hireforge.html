@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hireforge — case study · Ben Tzion Elchonen</title>
+<meta name="description" content="A freelance marketplace for AI and automation work where the money question is settled by code. Each milestone is held by an escrow contract written for USDC on Base, and released when the client approves or a timer runs out.">
+<link rel="canonical" href="https://belchonen123.github.io/work/hireforge.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hireforge — case study">
+<meta property="og:description" content="A freelance marketplace for AI and automation work where the money question is settled by code. Each milestone is held by an escrow contract written for USDC on Base, and released when the client approves or a timer runs out.">
+<meta property="og:image" content="https://belchonen123.github.io/assets/shots/hireforge.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23ff6a3d'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the case study</a>
+
+<header class="nav">
+  <a class="brand" href="../index.html">Ben Tzion Elchonen</a>
+  <nav aria-label="Sections">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#games">Games</a>
+    <a href="../index.html#more">More</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <div class="nav-end">
+    <button class="theme" type="button" aria-label="Switch color theme"><span aria-hidden="true"></span></button>
+    <a class="btn small" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="cs-hero">
+    <a class="crumb" href="../index.html#work">← Selected work</a>
+    <h1>Hireforge</h1>
+    <p class="eyebrow"><span class="dot"></span> Case study 03 · Marketplace + smart contracts</p>
+    <p class="hero-lede" style="margin-top:22px">A freelance marketplace for AI and automation work where the money question is settled by code. Each milestone is held by an escrow contract written for USDC on Base, and released when the client approves or a timer runs out.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://upwork-clone-pearl.vercel.app" target="_blank" rel="noopener">Open it live ↗</a>
+      
+    </div>
+    <dl class="cs-meta"><div><dt>Tests</dt><dd>97<small>56 Foundry tests on the contracts, 41 on the money math</small></dd></div><div><dt>Contracts</dt><dd>2<small>EscrowFactory and MilestoneEscrow</small></dd></div><div><dt>Backend</dt><dd>27 tables<small>183 Convex functions</small></dd></div><div><dt>Status</dt><dd>Not on-chain yet<small>contracts are tested, not deployed; the demo uses a mock chain</small></dd></div></dl>
+  </section>
+
+  <div class="cs-shot"><button type="button" class="browser" data-zoom="../assets/shots/hireforge.webp" data-caption="Hireforge, home page" aria-label="Enlarge screenshot: Hireforge, home page"><div class="browser-bar"><i></i><i></i><i></i><span>hireforge</span></div><img src="../assets/shots/hireforge.webp" alt="Screenshot: Hireforge, home page" width="1440" height="900" decoding="async"></button></div>
+
+  <div id="story">
+  <section class="cs-block reveal"><header><p class="eyebrow">01 · The problem</p><h2>Freelancers get stiffed. Clients get ghosted.</h2></header><div class="cs-body"><p>On a typical marketplace, the platform holds the money and decides disputes behind closed doors. Both sides have to trust it.</p><p>Hireforge moves that trust into a small contract anyone can read. The client funds a milestone, the freelancer submits, and the contract pays out. If the client goes silent, anyone can trigger the payout after the review window. Around that sits a full marketplace: job posts, proposals, offers, messaging, reviews and a reputation score.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">02 · What was hard</p><h2>Code that holds other people's money.</h2></header><div class="cs-body"><ol class="hard"><li><span>A</span><div><h3>An escrow state machine with no way to pay twice</h3><p>Every function that moves funds is non-reentrant, uses SafeERC20, and updates state before it transfers. The test suite includes a malicious token that tries to re-enter during funding, and a test that proves it is blocked.</p></div></li><li><span>B</span><div><h3>Limits on the platform's own power</h3><p>The factory puts a 48-hour timelock on changing the arbitrator, a 24-hour timelock on parameters, and a hard 20% cap on fees. Each escrow snapshots its terms when it is created, so later changes cannot touch a contract already in progress.</p></div></li><li><span>C</span><div><h3>Keeping the database honest about the chain</h3><p>The interface reads from Convex, which is fast, but the chain is the truth. Contract events trigger a sync that re-reads the escrow, and a scheduled job every five minutes catches anything a browser missed.</p></div></li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">03 · How it works</p><h2>Fund, submit, approve.</h2></header><div class="cs-body"><div class="diagram"><svg viewBox="0 0 850 214" role="img" aria-label="Architecture diagram of Hireforge. The numbered steps below describe the same flow."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="edge" d="M192 53H229" marker-end="url(#arr)"/><path class="edge" d="M404 53H441" marker-end="url(#arr)"/><path class="edge" d="M616 53H653" marker-end="url(#arr)"/><path class="edge" d="M743 84V125" marker-end="url(#arr)"/><rect class="edge-bg" x="717.5" y="95.5" width="51" height="18" rx="4"/><text class="edge-l" x="743" y="108" text-anchor="middle">events</text><path class="edge" d="M658 161H621" marker-end="url(#arr)"/><path class="edge" d="M446 161H409" marker-end="url(#arr)"/><path class="edge" d="M192 161H229" marker-end="url(#arr)"/><g class="node"><rect x="22" y="22" width="170" height="62" rx="10"/><text class="t" x="107" y="49" text-anchor="middle">Client</text><text class="s" x="107" y="67" text-anchor="middle">funds a milestone</text></g><g class="node"><rect x="234" y="22" width="170" height="62" rx="10"/><text class="t" x="319" y="49" text-anchor="middle">Next.js app</text><text class="s" x="319" y="67" text-anchor="middle">wagmi + viem</text></g><g class="node"><rect x="446" y="22" width="170" height="62" rx="10"/><text class="t" x="531" y="49" text-anchor="middle">EscrowFactory</text><text class="s" x="531" y="67" text-anchor="middle">timelocks, fee cap</text></g><g class="node key"><rect x="658" y="22" width="170" height="62" rx="10"/><text class="t" x="743" y="49" text-anchor="middle">MilestoneEscrow</text><text class="s" x="743" y="67" text-anchor="middle">holds USDC</text></g><g class="node"><rect x="658" y="130" width="170" height="62" rx="10"/><text class="t" x="743" y="157" text-anchor="middle">Chain sync</text><text class="s" x="743" y="175" text-anchor="middle">events + 5-min job</text></g><g class="node"><rect x="446" y="130" width="170" height="62" rx="10"/><text class="t" x="531" y="157" text-anchor="middle">Convex</text><text class="s" x="531" y="175" text-anchor="middle">27 tables</text></g><g class="node"><rect x="234" y="130" width="170" height="62" rx="10"/><text class="t" x="319" y="157" text-anchor="middle">Live interface</text><text class="s" x="319" y="175" text-anchor="middle">reactive queries</text></g><g class="node"><rect x="22" y="130" width="170" height="62" rx="10"/><text class="t" x="107" y="157" text-anchor="middle">Freelancer</text><text class="s" x="107" y="175" text-anchor="middle">submits work</text></g></svg></div><p class="diagram-note">Swipe the diagram sideways to see all of it.</p><ol class="steps"><li><b>Create.</b> An accepted offer becomes a contract. The factory deploys one escrow for it, fixing the arbitrator, fee and review window.</li><li><b>Fund.</b> The client funds one milestone or all of them, up to 20.</li><li><b>Submit.</b> The freelancer marks the milestone as delivered.</li><li><b>Approve.</b> The client approves and the contract pays the freelancer and the platform fee in one step. If the client does nothing, anyone can claim the payout after the timeout.</li><li><b>Cancel or dispute.</b> Both parties can sign a cancellation for a refund. Either can open a dispute, and the arbitrator can split the funds, with the fee charged only on the freelancer's share.</li><li><b>Sync.</b> Each event updates Convex, so both dashboards change without a refresh.</li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">04 · Evidence</p><h2>What you can check.</h2></header><div class="cs-body"><ul class="evidence"><li><b>97</b><span>automated tests: 56 Foundry, 41 Vitest</span></li><li><b>0.8.24</b><span>Solidity, with a CI workflow for forge tests, coverage and Slither</span></li><li><b>27</b><span>Convex tables behind the marketplace</span></li><li><b>8%</b><span>platform fee, enforced inside the contract</span></li></ul><div class="tags" style="margin-top:20px"><span>Next.js 15</span><span>React 19</span><span>Convex</span><span>Solidity 0.8.24</span><span>Foundry</span><span>wagmi</span><span>viem</span><span>Privy</span><span>Claude</span><span>Slither</span></div><p class="honest">Honest status: the contracts are written and tested but have not been deployed to Base or audited, and there are no fuzz or invariant tests yet. The live demo runs against a simulated chain. The source is not public yet.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">05 · Screens</p><h2>From the live app.</h2></header><div class="cs-body"><div class="gallery"><figure><button type="button" class="browser" data-zoom="../assets/work/hireforge-browse.webp" data-caption="Hireforge: Public job board with sample listings" aria-label="Enlarge screenshot: Hireforge: Public job board with sample listings"><div class="browser-bar"><i></i><i></i><i></i><span>hireforge/browse</span></div><img src="../assets/work/hireforge-browse.webp" alt="Screenshot: Hireforge: Public job board with sample listings" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>Public job board with sample listings</figcaption></figure><figure><button type="button" class="browser" data-zoom="../assets/work/hireforge-jobs.webp" data-caption="Hireforge: Job search with filters, in demo mode" aria-label="Enlarge screenshot: Hireforge: Job search with filters, in demo mode"><div class="browser-bar"><i></i><i></i><i></i><span>hireforge/jobs</span></div><img src="../assets/work/hireforge-jobs.webp" alt="Screenshot: Hireforge: Job search with filters, in demo mode" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>Job search with filters, in demo mode</figcaption></figure></div></div></section>
+  </div>
+
+  <nav class="cs-next" aria-label="Next case study">
+    <a href="chapterai.html"><small>Next case study</small><b>ChapterAI →</b></a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> Ben Tzion Elchonen</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <button type="button" class="lightbox-close" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script src="../case.js"></script>
+</body>
+</html>

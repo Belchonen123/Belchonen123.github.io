@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teletherapy — case study · Ben Tzion Elchonen</title>
+<meta name="description" content="One system for a therapy clinic that takes Medicaid: patient intake and screening, booking, video sessions, clinical notes with supervisor review, and the billing work that turns a session into a claim.">
+<link rel="canonical" href="https://belchonen123.github.io/work/teletherapy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teletherapy — case study">
+<meta property="og:description" content="One system for a therapy clinic that takes Medicaid: patient intake and screening, booking, video sessions, clinical notes with supervisor review, and the billing work that turns a session into a claim.">
+<meta property="og:image" content="https://belchonen123.github.io/assets/shots/teletherapy.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23ff6a3d'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the case study</a>
+
+<header class="nav">
+  <a class="brand" href="../index.html">Ben Tzion Elchonen</a>
+  <nav aria-label="Sections">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#games">Games</a>
+    <a href="../index.html#more">More</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <div class="nav-end">
+    <button class="theme" type="button" aria-label="Switch color theme"><span aria-hidden="true"></span></button>
+    <a class="btn small" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="cs-hero">
+    <a class="crumb" href="../index.html#work">← Selected work</a>
+    <h1>Teletherapy</h1>
+    <p class="eyebrow"><span class="dot"></span> Case study 02 · Healthcare platform</p>
+    <p class="hero-lede" style="margin-top:22px">One system for a therapy clinic that takes Medicaid: patient intake and screening, booking, video sessions, clinical notes with supervisor review, and the billing work that turns a session into a claim.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://xenodochial-curran-05c215.vercel.app" target="_blank" rel="noopener">Open it live ↗</a>
+      <a class="btn ghost" href="https://github.com/Belchonen123/Teletherapy" target="_blank" rel="noopener">Read the code ↗</a>
+    </div>
+    <dl class="cs-meta"><div><dt>Status</dt><dd>Demo<small>synthetic data only; claims are not sent to payers</small></dd></div><div><dt>Backend</dt><dd>141 tables<small>about 640 Convex functions, 13 scheduled jobs</small></dd></div><div><dt>History</dt><dd>49 commits<small>since May 2026</small></dd></div><div><dt>Checks</dt><dd>X12 fixtures<small>parser and mapper validation scripts; no unit-test suite yet</small></dd></div></dl>
+  </section>
+
+  <div class="cs-shot"><button type="button" class="browser" data-zoom="../assets/shots/teletherapy.webp" data-caption="Teletherapy, home page" aria-label="Enlarge screenshot: Teletherapy, home page"><div class="browser-bar"><i></i><i></i><i></i><span>teletherapy</span></div><img src="../assets/shots/teletherapy.webp" alt="Screenshot: Teletherapy, home page" width="1440" height="900" decoding="async"></button></div>
+
+  <div id="story">
+  <section class="cs-block reveal"><header><p class="eyebrow">01 · The problem</p><h2>A clinic runs on five tools that do not talk.</h2></header><div class="cs-body"><p>A small Medicaid therapy practice usually has one tool for scheduling, another for video, another for notes, a billing service, and a spreadsheet holding them together. Every hand-off is a place where a session goes unbilled or an authorization quietly runs out.</p><p>Teletherapy puts the whole path in one data model, so the booking screen already knows how many authorized units are left and the claim already knows which signed note it came from.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">02 · What was hard</p><h2>Healthcare software has to fail safely.</h2></header><div class="cs-body"><ol class="hard"><li><span>A</span><div><h3>Claims that cannot go out by accident</h3><p>Real claim submission is fail-closed. Six separate conditions must all be true before the production path opens, and every clearinghouse adapter asserts that it is in synthetic mode first. Today the working path is a mock clearinghouse plus sandbox validation.</p></div></li><li><span>B</span><div><h3>Speaking X12</h3><p>The app builds 837P professional claims with correct control numbers, checks them with a local segment validator, and parses the 999, 277CA and 835 files that come back. The parsers are checked against fixture files.</p></div></li><li><span>C</span><div><h3>Rules enforced at booking, not at billing</h3><p>Booking checks insurance eligibility and counts Medicaid prior-authorization units before it confirms a visit. Video tokens are tied to one session, require consent on file and expire after an hour.</p></div></li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">03 · How it works</p><h2>One session, from booking to remittance.</h2></header><div class="cs-body"><div class="diagram"><svg viewBox="0 0 850 214" role="img" aria-label="Architecture diagram of Teletherapy. The numbered steps below describe the same flow."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="edge" d="M192 53H229" marker-end="url(#arr)"/><path class="edge" d="M404 53H441" marker-end="url(#arr)"/><path class="edge" d="M616 53H653" marker-end="url(#arr)"/><path class="edge" d="M743 84V125" marker-end="url(#arr)"/><path class="edge" d="M658 161H621" marker-end="url(#arr)"/><path class="edge" d="M446 161H409" marker-end="url(#arr)"/><path class="edge" d="M234 161H197" marker-end="url(#arr)"/><g class="node"><rect x="22" y="22" width="170" height="62" rx="10"/><text class="t" x="107" y="49" text-anchor="middle">Booking</text><text class="s" x="107" y="67" text-anchor="middle">eligibility + auth units</text></g><g class="node"><rect x="234" y="22" width="170" height="62" rx="10"/><text class="t" x="319" y="49" text-anchor="middle">Video session</text><text class="s" x="319" y="67" text-anchor="middle">Daily.co, scoped token</text></g><g class="node"><rect x="446" y="22" width="170" height="62" rx="10"/><text class="t" x="531" y="49" text-anchor="middle">Structured note</text><text class="s" x="531" y="67" text-anchor="middle">AI draft, then review</text></g><g class="node"><rect x="658" y="22" width="170" height="62" rx="10"/><text class="t" x="743" y="49" text-anchor="middle">Charge</text><text class="s" x="743" y="67" text-anchor="middle">scrubbed</text></g><g class="node"><rect x="658" y="130" width="170" height="62" rx="10"/><text class="t" x="743" y="157" text-anchor="middle">837P builder</text><text class="s" x="743" y="175" text-anchor="middle">local validator</text></g><g class="node key"><rect x="446" y="130" width="170" height="62" rx="10"/><text class="t" x="531" y="157" text-anchor="middle">Fail-closed gate</text><text class="s" x="531" y="175" text-anchor="middle">6 conditions</text></g><g class="node"><rect x="234" y="130" width="170" height="62" rx="10"/><text class="t" x="319" y="157" text-anchor="middle">Clearinghouse</text><text class="s" x="319" y="175" text-anchor="middle">mock by default</text></g><g class="node"><rect x="22" y="130" width="170" height="62" rx="10"/><text class="t" x="107" y="157" text-anchor="middle">999 / 277CA / 835</text><text class="s" x="107" y="175" text-anchor="middle">parsed back in</text></g></svg></div><p class="diagram-note">Swipe the diagram sideways to see all of it.</p><ol class="steps"><li><b>Intake.</b> Patients register, add insurance and consents, and complete PHQ-9, GAD-7 and C-SSRS screenings.</li><li><b>Booking.</b> The booking function checks eligibility and remaining authorized units, then schedules reminders.</li><li><b>Session.</b> A Daily.co room and a one-hour token are created for that session only.</li><li><b>Note.</b> Claude drafts a structured note, the therapist edits it, a supervisor reviews it, and it is signed.</li><li><b>Charge.</b> A draft charge is created from the session, approved, and run through a scrubber.</li><li><b>Claim.</b> The 837P file is built and validated. Acknowledgments and remittances are parsed back into accounts receivable.</li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">04 · Evidence</p><h2>What you can check.</h2></header><div class="cs-body"><ul class="evidence"><li><b>141</b><span>tables in the Convex schema</span></li><li><b>4</b><span>roles: patient, therapist, supervisor, admin</span></li><li><b>13</b><span>scheduled jobs</span></li><li><b>49</b><span>commits since May 2026</span></li></ul><div class="tags" style="margin-top:20px"><span>Next.js 15</span><span>React 19</span><span>Convex</span><span>Clerk</span><span>Daily.co</span><span>Stripe Checkout</span><span>Claude</span><span>AssemblyAI</span><span>Retell</span><span>Twilio SMS</span><span>X12 837P / 835</span></div><p class="honest">This is a demo that runs on made-up records. Claim submission and eligibility checks are mocked or sandboxed, there is no automated test suite yet, and it has not been through a security or compliance review. It should not hold real patient data as it stands.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">05 · Screens</p><h2>From the live app.</h2></header><div class="cs-body"><div class="gallery"><figure><button type="button" class="browser" data-zoom="../assets/work/teletherapy-patient.webp" data-caption="Teletherapy: Patient sign-in" aria-label="Enlarge screenshot: Teletherapy: Patient sign-in"><div class="browser-bar"><i></i><i></i><i></i><span>teletherapy/sign-in</span></div><img src="../assets/work/teletherapy-patient.webp" alt="Screenshot: Teletherapy: Patient sign-in" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>Patient sign-in</figcaption></figure><figure><button type="button" class="browser" data-zoom="../assets/work/teletherapy-staff.webp" data-caption="Teletherapy: Staff portal chooser, one entry per role" aria-label="Enlarge screenshot: Teletherapy: Staff portal chooser, one entry per role"><div class="browser-bar"><i></i><i></i><i></i><span>teletherapy/staff/sign-in</span></div><img src="../assets/work/teletherapy-staff.webp" alt="Screenshot: Teletherapy: Staff portal chooser, one entry per role" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>Staff portal chooser, one entry per role</figcaption></figure></div></div></section>
+  </div>
+
+  <nav class="cs-next" aria-label="Next case study">
+    <a href="hireforge.html"><small>Next case study</small><b>Hireforge →</b></a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> Ben Tzion Elchonen</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <button type="button" class="lightbox-close" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script src="../case.js"></script>
+</body>
+</html>

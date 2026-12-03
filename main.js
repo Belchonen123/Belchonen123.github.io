@@ -5,7 +5,8 @@
   const shot = (id) => `assets/shots/${id}.webp`;
   const links = (p) =>
     `<div class="links">` +
-    (p.live ? `<a class="link" href="${p.live}" target="_blank" rel="noopener">Open live ↗</a>` : "") +
+    (p.slug ? `<a class="link" href="work/${p.slug}.html">Read the case study →</a>` : "") +
+    (p.live ? `<a class="link${p.slug ? " quiet" : ""}" href="${p.live}" target="_blank" rel="noopener">Open live ↗</a>` : "") +
     (p.code ? `<a class="link quiet" href="${p.code}" target="_blank" rel="noopener">Code ↗</a>` : "") +
     `</div>`;
 
@@ -27,7 +28,7 @@
       </div>
       <div class="case-body">
         <span class="case-idx">${String(i + 1).padStart(2, "0")}</span><span class="case-kind">${esc(p.kind)}</span>
-        <h3>${esc(p.name)}</h3>
+        <h3><a href="work/${p.slug}.html">${esc(p.name)}</a></h3>
         <p class="lede">${esc(p.lede)}</p>
         <ul class="facts">${p.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
         <div class="tags">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>

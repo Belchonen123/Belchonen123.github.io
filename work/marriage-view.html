@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marriage View — case study · Ben Tzion Elchonen</title>
+<meta name="description" content="A dating app for people who want to get married. Members answer a weighted values questionnaire, see who they are compatible with and why, and meet on a video date instead of swiping forever.">
+<link rel="canonical" href="https://belchonen123.github.io/work/marriage-view.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Marriage View — case study">
+<meta property="og:description" content="A dating app for people who want to get married. Members answer a weighted values questionnaire, see who they are compatible with and why, and meet on a video date instead of swiping forever.">
+<meta property="og:image" content="https://belchonen123.github.io/assets/shots/marriage-view.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23ff6a3d'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the case study</a>
+
+<header class="nav">
+  <a class="brand" href="../index.html">Ben Tzion Elchonen</a>
+  <nav aria-label="Sections">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#games">Games</a>
+    <a href="../index.html#more">More</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <div class="nav-end">
+    <button class="theme" type="button" aria-label="Switch color theme"><span aria-hidden="true"></span></button>
+    <a class="btn small" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="cs-hero">
+    <a class="crumb" href="../index.html#work">← Selected work</a>
+    <h1>Marriage View</h1>
+    <p class="eyebrow"><span class="dot"></span> Case study 01 · Video dating platform</p>
+    <p class="hero-lede" style="margin-top:22px">A dating app for people who want to get married. Members answer a weighted values questionnaire, see who they are compatible with and why, and meet on a video date instead of swiping forever.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://www.marriageview.app" target="_blank" rel="noopener">Open it live ↗</a>
+      <a class="btn ghost" href="https://github.com/Belchonen123/Marriage-View" target="_blank" rel="noopener">Read the code ↗</a>
+    </div>
+    <dl class="cs-meta"><div><dt>Status</dt><dd>Live<small>marriageview.app</small></dd></div><div><dt>Database</dt><dd>29 migrations<small>52 row-level security policies</small></dd></div><div><dt>API</dt><dd>66 routes<small>19 of them for admins and moderation</small></dd></div><div><dt>Tests</dt><dd>23 cases<small>Vitest, on the scoring and core logic</small></dd></div></dl>
+  </section>
+
+  <div class="cs-shot"><button type="button" class="browser" data-zoom="../assets/shots/marriage-view.webp" data-caption="Marriage View, home page" aria-label="Enlarge screenshot: Marriage View, home page"><div class="browser-bar"><i></i><i></i><i></i><span>marriageview.app</span></div><img src="../assets/shots/marriage-view.webp" alt="Screenshot: Marriage View, home page" width="1440" height="900" decoding="async"></button></div>
+
+  <div id="story">
+  <section class="cs-block reveal"><header><p class="eyebrow">01 · The problem</p><h2>Swiping optimizes for the wrong thing.</h2></header><div class="cs-body"><p>Most dating apps reward time spent in the app. People looking for a spouse want the opposite: fewer, better introductions, with the important questions about family, faith and goals answered up front.</p><p>Marriage View asks those questions first. Compatibility is a number you can inspect, with a breakdown by category and up to three plain-English reasons, and the first real meeting is a video call that either person can start from the chat.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">02 · What was hard</p><h2>Three problems that took real work.</h2></header><div class="cs-body"><ol class="hard"><li><span>A</span><div><h3>A score people can trust</h3><p>Each question is scored by its type: exact match for single choice, distance on a scale, overlap for multi-select. Weights are multiplied by category, so family and values count for more than hobbies. A dealbreaker mismatch forces the score to zero, whatever else lines up.</p></div></li><li><span>B</span><div><h3>Caching scores without serving stale ones</h3><p>Scoring every pair on every page load is too slow, so results are cached per viewer and candidate. Postgres triggers clear a cached score when either person changes an answer, and a SHA-256 hash of the question bank clears everything when an admin changes a weight.</p></div></li><li><span>C</span><div><h3>Locking columns under row-level security</h3><p>Members can edit their own profile, but not fields like suspension status. Getting a trigger to tell a member apart from the server's service role took three migrations: <code>current_user</code>, then <code>session_user</code>, then a security-invoker function that reads the role claim from the JWT. The reasoning is written into the final migration.</p></div></li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">03 · How it works</p><h2>From questionnaire to video date.</h2></header><div class="cs-body"><div class="diagram"><svg viewBox="0 0 850 214" role="img" aria-label="Architecture diagram of Marriage View. The numbered steps below describe the same flow."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="edge" d="M192 53H229" marker-end="url(#arr)"/><path class="edge" d="M404 53H441" marker-end="url(#arr)"/><path class="edge" d="M616 53H653" marker-end="url(#arr)"/><path class="edge" d="M743 84V125" marker-end="url(#arr)"/><rect class="edge-bg" x="707.75" y="95.5" width="70.5" height="18" rx="4"/><text class="edge-l" x="743" y="108" text-anchor="middle">both like</text><path class="edge" d="M658 161H621" marker-end="url(#arr)"/><path class="edge" d="M446 161H409" marker-end="url(#arr)"/><path class="edge" d="M234 161H197" marker-end="url(#arr)"/><g class="node"><rect x="22" y="22" width="170" height="62" rx="10"/><text class="t" x="107" y="49" text-anchor="middle">Questionnaire</text><text class="s" x="107" y="67" text-anchor="middle">weighted answers</text></g><g class="node key"><rect x="234" y="22" width="170" height="62" rx="10"/><text class="t" x="319" y="49" text-anchor="middle">Scoring</text><text class="s" x="319" y="67" text-anchor="middle">per type + dealbreakers</text></g><g class="node"><rect x="446" y="22" width="170" height="62" rx="10"/><text class="t" x="531" y="49" text-anchor="middle">Score cache</text><text class="s" x="531" y="67" text-anchor="middle">cleared by triggers</text></g><g class="node"><rect x="658" y="22" width="170" height="62" rx="10"/><text class="t" x="743" y="49" text-anchor="middle">Discover feed</text><text class="s" x="743" y="67" text-anchor="middle">ranked</text></g><g class="node"><rect x="658" y="130" width="170" height="62" rx="10"/><text class="t" x="743" y="157" text-anchor="middle">Mutual like</text><text class="s" x="743" y="175" text-anchor="middle">Postgres trigger</text></g><g class="node"><rect x="446" y="130" width="170" height="62" rx="10"/><text class="t" x="531" y="157" text-anchor="middle">Chat</text><text class="s" x="531" y="175" text-anchor="middle">Supabase</text></g><g class="node"><rect x="234" y="130" width="170" height="62" rx="10"/><text class="t" x="319" y="157" text-anchor="middle">LiveKit room</text><text class="s" x="319" y="175" text-anchor="middle">gated token</text></g><g class="node"><rect x="22" y="130" width="170" height="62" rx="10"/><text class="t" x="107" y="157" text-anchor="middle">After the date</text><text class="s" x="107" y="175" text-anchor="middle">journal, milestones</text></g></svg></div><p class="diagram-note">Swipe the diagram sideways to see all of it.</p><ol class="steps"><li><b>Onboarding.</b> Profile, photos and the values questionnaire, then a reveal of the first matches.</li><li><b>Discover.</b> Candidates are ranked by compatibility, adjusted for profile completeness, recent activity and whether they already liked you.</li><li><b>Match.</b> A like is one row. A Postgres trigger creates the match when the second like arrives, storing the pair in a fixed order so it can never be duplicated.</li><li><b>Chat.</b> Messages run on Supabase. Every send checks that neither person is suspended or has blocked the other.</li><li><b>Video date.</b> The server issues a LiveKit token only to the two people in the match, after the same block and suspension checks. The other person gets a push notification and a text.</li><li><b>Afterwards.</b> A private journal, shared milestones, an AI coach and a way to report a concern after a call.</li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">04 · Evidence</p><h2>What you can check.</h2></header><div class="cs-body"><ul class="evidence"><li><b>48</b><span>commits, April to June 2026</span></li><li><b>29</b><span>SQL migrations, with row-level security on throughout</span></li><li><b>66</b><span>API routes</span></li><li><b>23</b><span>automated test cases</span></li></ul><div class="tags" style="margin-top:20px"><span>Next.js 16</span><span>React 19</span><span>Supabase Postgres</span><span>Row-level security</span><span>LiveKit</span><span>Twilio Verify</span><span>Web Push</span><span>OpenAI</span><span>Resend</span><span>Vercel Cron</span></div><p class="honest">What is not built: there is no paid tier yet. Plans are set by an admin, and the Stripe library is installed but unused. Video dates start on demand; there is no calendar scheduler.</p></div></section>
+  
+  </div>
+
+  <nav class="cs-next" aria-label="Next case study">
+    <a href="teletherapy.html"><small>Next case study</small><b>Teletherapy →</b></a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> Ben Tzion Elchonen</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <button type="button" class="lightbox-close" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script src="../case.js"></script>
+</body>
+</html>

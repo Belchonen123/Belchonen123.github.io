@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Book — case study · Ben Tzion Elchonen</title>
+<meta name="description" content="Type one line and get a picture book: a story at the right reading level, a cast that looks the same on every page, a cover, and two PDFs laid out for Amazon KDP.">
+<link rel="canonical" href="https://belchonen123.github.io/work/build-a-book.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build a Book — case study">
+<meta property="og:description" content="Type one line and get a picture book: a story at the right reading level, a cast that looks the same on every page, a cover, and two PDFs laid out for Amazon KDP.">
+<meta property="og:image" content="https://belchonen123.github.io/assets/shots/build-a-book.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23ff6a3d'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the case study</a>
+
+<header class="nav">
+  <a class="brand" href="../index.html">Ben Tzion Elchonen</a>
+  <nav aria-label="Sections">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#games">Games</a>
+    <a href="../index.html#more">More</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <div class="nav-end">
+    <button class="theme" type="button" aria-label="Switch color theme"><span aria-hidden="true"></span></button>
+    <a class="btn small" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="cs-hero">
+    <a class="crumb" href="../index.html#work">← Selected work</a>
+    <h1>Build a Book</h1>
+    <p class="eyebrow"><span class="dot"></span> Case study 05 · Children's book generator</p>
+    <p class="hero-lede" style="margin-top:22px">Type one line and get a picture book: a story at the right reading level, a cast that looks the same on every page, a cover, and two PDFs laid out for Amazon KDP.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://buildabook.org" target="_blank" rel="noopener">Open it live ↗</a>
+      <a class="btn ghost" href="https://github.com/Belchonen123/build-a-book" target="_blank" rel="noopener">Read the code ↗</a>
+    </div>
+    <dl class="cs-meta"><div><dt>Status</dt><dd>Live<small>buildabook.org; downloads are free while payments are switched off</small></dd></div><div><dt>Backend</dt><dd>6 tables<small>about 120 Convex functions</small></dd></div><div><dt>Images</dt><dd>4-model chain<small>falls back when a provider fails</small></dd></div><div><dt>Print</dt><dd>3 trim sizes<small>bleed, trim and safe margins set in the PDF</small></dd></div></dl>
+  </section>
+
+  <div class="cs-shot"><button type="button" class="browser" data-zoom="../assets/shots/build-a-book.webp" data-caption="Build a Book, home page" aria-label="Enlarge screenshot: Build a Book, home page"><div class="browser-bar"><i></i><i></i><i></i><span>buildabook.org</span></div><img src="../assets/shots/build-a-book.webp" alt="Screenshot: Build a Book, home page" width="1440" height="900" decoding="async"></button></div>
+
+  <div id="story">
+  <section class="cs-block reveal"><header><p class="eyebrow">01 · The problem</p><h2>Image models forget what your hero looks like.</h2></header><div class="cs-body"><p>Ask an image model for twelve pages about the same hedgehog and you get twelve different hedgehogs. For a children's book that is the whole product: the child has to recognize the character on every spread.</p><p>Build a Book solves that first, then handles everything else between an idea and a printable file: the reading level, the page-by-page prompts, the cover with real typography, and the bleed and trim boxes a printer expects.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">02 · What was hard</p><h2>The demo is easy. The pipeline is the work.</h2></header><div class="cs-body"><ol class="hard"><li><span>A</span><div><h3>Keeping characters consistent</h3><p>Every character first gets one reference image: full body, front-facing, plain background. Page generation is blocked until those exist. Each page then sends the reference images for the characters on that page, plus the previous scene, along with the prompt.</p></div></li><li><span>B</span><div><h3>Long jobs inside short time limits</h3><p>A book is many slow image calls, and a server function cannot run that long. The job renders one page, saves a cursor and schedules itself again. A second pass retries failures, and the job can be paused and resumed.</p></div></li><li><span>C</span><div><h3>Providers that fail differently</h3><p>Errors are sorted into transient, quota, billing and safety. Transient errors retry with backoff, then the job moves down a chain of four image models. A safety rejection triggers one retry with a cleaned-up prompt.</p></div></li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">03 · How it works</p><h2>From one line to two PDFs.</h2></header><div class="cs-body"><div class="diagram"><svg viewBox="0 0 850 214" role="img" aria-label="Architecture diagram of Build a Book. The numbered steps below describe the same flow."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="edge" d="M192 53H229" marker-end="url(#arr)"/><path class="edge" d="M404 53H441" marker-end="url(#arr)"/><path class="edge" d="M616 53H653" marker-end="url(#arr)"/><path class="edge" d="M743 84V125" marker-end="url(#arr)"/><path class="edge" d="M658 161H409" marker-end="url(#arr)"/><path class="edge" d="M234 161H197" marker-end="url(#arr)"/><g class="node"><rect x="22" y="22" width="170" height="62" rx="10"/><text class="t" x="107" y="58" text-anchor="middle">One-line idea</text></g><g class="node"><rect x="234" y="22" width="170" height="62" rx="10"/><text class="t" x="319" y="49" text-anchor="middle">Claude</text><text class="s" x="319" y="67" text-anchor="middle">story + page prompts</text></g><g class="node key"><rect x="446" y="22" width="170" height="62" rx="10"/><text class="t" x="531" y="49" text-anchor="middle">Character refs</text><text class="s" x="531" y="67" text-anchor="middle">one image each</text></g><g class="node"><rect x="658" y="22" width="170" height="62" rx="10"/><text class="t" x="743" y="49" text-anchor="middle">Page images</text><text class="s" x="743" y="67" text-anchor="middle">Gemini, refs inline</text></g><g class="node"><rect x="658" y="130" width="170" height="62" rx="10"/><text class="t" x="743" y="157" text-anchor="middle">Batch job</text><text class="s" x="743" y="175" text-anchor="middle">cursor, retry, resume</text></g><g class="node"><rect x="234" y="130" width="170" height="62" rx="10"/><text class="t" x="319" y="157" text-anchor="middle">Cover</text><text class="s" x="319" y="175" text-anchor="middle">art + typography</text></g><g class="node"><rect x="22" y="130" width="170" height="62" rx="10"/><text class="t" x="107" y="157" text-anchor="middle">KDP PDFs</text><text class="s" x="107" y="175" text-anchor="middle">bleed, trim, spine</text></g></svg></div><p class="diagram-note">Swipe the diagram sideways to see all of it.</p><ol class="steps"><li><b>Story.</b> Claude writes the story through a forced tool call, so the result is structured data. Progress streams to the screen as it writes.</li><li><b>Cast.</b> Characters are drafted with visual descriptions, then one reference image is generated for each.</li><li><b>Pages.</b> The batch job renders each page with the right references attached.</li><li><b>Cover.</b> Cover art is generated, then the title and author are set in real type with sharp and SVG.</li><li><b>PDFs.</b> pdf-lib builds the interior with media, bleed and trim boxes on every page, and a one-piece wraparound cover with a spine.</li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">04 · Evidence</p><h2>What you can check.</h2></header><div class="cs-body"><ul class="evidence"><li><b>4</b><span>image models in the fallback chain</span></li><li><b>0.125&quot;</b><span>bleed on every side, with a 0.375" safe margin</span></li><li><b>3</b><span>trim sizes: 8.5 x 8.5, 8 x 10, 8.5 x 11</span></li><li><b>~120</b><span>Convex functions across 6 tables</span></li></ul><div class="tags" style="margin-top:20px"><span>Next.js 16</span><span>React 19</span><span>Convex</span><span>Clerk</span><span>Claude (story)</span><span>Gemini (images)</span><span>pdf-lib</span><span>sharp</span><span>Resend</span></div><p class="honest">Honest status: payments are not connected, so the price on the pricing page is not charged. There are no automated tests yet. If every Gemini model fails, the last-resort model works from text alone, so consistency can slip on that page. The spine width has not been checked against KDP's previewer.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">05 · Screens</p><h2>From the live app.</h2></header><div class="cs-body"><div class="gallery"><figure><button type="button" class="browser" data-zoom="../assets/work/build-a-book-how.webp" data-caption="Build a Book: The four-step flow" aria-label="Enlarge screenshot: Build a Book: The four-step flow"><div class="browser-bar"><i></i><i></i><i></i><span>buildabook.org/</span></div><img src="../assets/work/build-a-book-how.webp" alt="Screenshot: Build a Book: The four-step flow" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>The four-step flow</figcaption></figure><figure><button type="button" class="browser" data-zoom="../assets/work/build-a-book-pipeline.webp" data-caption="Build a Book: What the pipeline handles" aria-label="Enlarge screenshot: Build a Book: What the pipeline handles"><div class="browser-bar"><i></i><i></i><i></i><span>buildabook.org/</span></div><img src="../assets/work/build-a-book-pipeline.webp" alt="Screenshot: Build a Book: What the pipeline handles" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>What the pipeline handles</figcaption></figure><figure><button type="button" class="browser" data-zoom="../assets/work/build-a-book-pricing.webp" data-caption="Build a Book: Pricing page (payment is switched off for now)" aria-label="Enlarge screenshot: Build a Book: Pricing page (payment is switched off for now)"><div class="browser-bar"><i></i><i></i><i></i><span>buildabook.org/pricing</span></div><img src="../assets/work/build-a-book-pricing.webp" alt="Screenshot: Build a Book: Pricing page (payment is switched off for now)" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>Pricing page (payment is switched off for now)</figcaption></figure></div></div></section>
+  </div>
+
+  <nav class="cs-next" aria-label="Next case study">
+    <a href="reconcile.html"><small>Next case study</small><b>Reconcile →</b></a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> Ben Tzion Elchonen</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <button type="button" class="lightbox-close" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script src="../case.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChapterAI — case study · Ben Tzion Elchonen</title>
+<meta name="description" content="A writing studio that takes an author from a rough idea to a manuscript formatted for Amazon KDP: a refined concept, an approved outline, chapters written one at a time, a cover, and a DOCX in the right trim size.">
+<link rel="canonical" href="https://belchonen123.github.io/work/chapterai.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ChapterAI — case study">
+<meta property="og:description" content="A writing studio that takes an author from a rough idea to a manuscript formatted for Amazon KDP: a refined concept, an approved outline, chapters written one at a time, a cover, and a DOCX in the right trim size.">
+<meta property="og:image" content="https://belchonen123.github.io/assets/shots/chapterai.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23ff6a3d'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the case study</a>
+
+<header class="nav">
+  <a class="brand" href="../index.html">Ben Tzion Elchonen</a>
+  <nav aria-label="Sections">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#games">Games</a>
+    <a href="../index.html#more">More</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <div class="nav-end">
+    <button class="theme" type="button" aria-label="Switch color theme"><span aria-hidden="true"></span></button>
+    <a class="btn small" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="cs-hero">
+    <a class="crumb" href="../index.html#work">← Selected work</a>
+    <h1>ChapterAI</h1>
+    <p class="eyebrow"><span class="dot"></span> Case study 04 · AI writing SaaS</p>
+    <p class="hero-lede" style="margin-top:22px">A writing studio that takes an author from a rough idea to a manuscript formatted for Amazon KDP: a refined concept, an approved outline, chapters written one at a time, a cover, and a DOCX in the right trim size.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://book-generator-n3hb.vercel.app" target="_blank" rel="noopener">Open it live ↗</a>
+      <a class="btn ghost" href="https://github.com/Belchonen123/Book-Generator" target="_blank" rel="noopener">Read the code ↗</a>
+    </div>
+    <dl class="cs-meta"><div><dt>Tests</dt><dd>273 cases<small>45 Vitest files</small></dd></div><div><dt>Database</dt><dd>55 migrations<small>24 tables with row-level security</small></dd></div><div><dt>API</dt><dd>42 routes<small>generation, export, billing</small></dd></div><div><dt>Status</dt><dd>Live<small>free tier and a paid plan</small></dd></div></dl>
+  </section>
+
+  <div class="cs-shot"><button type="button" class="browser" data-zoom="../assets/shots/chapterai.webp" data-caption="ChapterAI, home page" aria-label="Enlarge screenshot: ChapterAI, home page"><div class="browser-bar"><i></i><i></i><i></i><span>chapterai</span></div><img src="../assets/shots/chapterai.webp" alt="Screenshot: ChapterAI, home page" width="1440" height="900" decoding="async"></button></div>
+
+  <div id="story">
+  <section class="cs-block reveal"><header><p class="eyebrow">01 · The problem</p><h2>A chat window forgets yesterday's plot twist.</h2></header><div class="cs-body"><p>Anyone can ask a chatbot for a chapter. Asking for chapter fourteen, in the same voice, with the same characters and the facts established in chapter three, is a different problem.</p><p>ChapterAI treats a book as structured data: an outline the author approves, a story bible of characters and facts, and chapters that each know what came before. The author stays in a real editor the whole time, with AI tools inline.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">02 · What was hard</p><h2>Long generations fail in interesting ways.</h2></header><div class="cs-body"><ol class="hard"><li><span>A</span><div><h3>Continuity between chapters</h3><p>Each chapter prompt carries summaries of the earlier chapters, the last 500 or so words of the previous one, and the matching story-bible entries. When a chapter saves, a background job summarizes it so the next one starts from current facts.</p></div></li><li><span>B</span><div><h3>Never losing an author's work</h3><p>Before a regeneration overwrites a chapter, a revision snapshot is saved, and the write happens in one database transaction with an ownership check. A scheduled job resets any chapter stuck in the generating state for more than five minutes.</p></div></li><li><span>C</span><div><h3>Switching providers mid-request</h3><p>If the first model fails before sending anything, the request moves to a second provider. If it fails after text has started streaming, the author gets a clear error instead of two half-chapters stitched together.</p></div></li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">03 · How it works</p><h2>Idea, outline, chapters, export.</h2></header><div class="cs-body"><div class="diagram"><svg viewBox="0 0 850 214" role="img" aria-label="Architecture diagram of ChapterAI. The numbered steps below describe the same flow."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="edge" d="M192 53H229" marker-end="url(#arr)"/><path class="edge" d="M404 53H441" marker-end="url(#arr)"/><path class="edge" d="M616 53H653" marker-end="url(#arr)"/><path class="edge" d="M743 84V125" marker-end="url(#arr)"/><path class="edge" d="M658 161H409" marker-end="url(#arr)"/><path class="edge" d="M234 161H197" marker-end="url(#arr)"/><g class="node"><rect x="22" y="22" width="170" height="62" rx="10"/><text class="t" x="107" y="49" text-anchor="middle">Idea</text><text class="s" x="107" y="67" text-anchor="middle">refined with AI</text></g><g class="node"><rect x="234" y="22" width="170" height="62" rx="10"/><text class="t" x="319" y="49" text-anchor="middle">Outline</text><text class="s" x="319" y="67" text-anchor="middle">two passes, approved</text></g><g class="node key"><rect x="446" y="22" width="170" height="62" rx="10"/><text class="t" x="531" y="49" text-anchor="middle">Chapter stream</text><text class="s" x="531" y="67" text-anchor="middle">summaries + prior tail</text></g><g class="node"><rect x="658" y="22" width="170" height="62" rx="10"/><text class="t" x="743" y="49" text-anchor="middle">Atomic save</text><text class="s" x="743" y="67" text-anchor="middle">revision + transaction</text></g><g class="node"><rect x="658" y="130" width="170" height="62" rx="10"/><text class="t" x="743" y="157" text-anchor="middle">Summarize</text><text class="s" x="743" y="175" text-anchor="middle">feeds the next chapter</text></g><g class="node"><rect x="234" y="130" width="170" height="62" rx="10"/><text class="t" x="319" y="157" text-anchor="middle">TipTap editor</text><text class="s" x="319" y="175" text-anchor="middle">inline AI tools</text></g><g class="node"><rect x="22" y="130" width="170" height="62" rx="10"/><text class="t" x="107" y="157" text-anchor="middle">DOCX + KDP pack</text><text class="s" x="107" y="175" text-anchor="middle">trim sizes, listing</text></g></svg></div><p class="diagram-note">Swipe the diagram sideways to see all of it.</p><ol class="steps"><li><b>Refine.</b> A short dialogue turns a rough idea into a concept with an audience and a promise.</li><li><b>Outline.</b> The outline is generated in two passes, then the author reorders it by drag and drop and approves it.</li><li><b>Write.</b> Chapters stream into the editor one at a time, each with the context of what came before.</li><li><b>Edit.</b> A TipTap editor with slash commands, scene beats and inline rewrite tools.</li><li><b>Cover.</b> An image model generates the cover; if it fails, a designed cover is drawn in code.</li><li><b>Export.</b> A DOCX compiled to a KDP trim size, plus a ZIP with the listing text and a publishing walkthrough.</li></ol></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">04 · Evidence</p><h2>What you can check.</h2></header><div class="cs-body"><ul class="evidence"><li><b>273</b><span>automated test cases in 45 files</span></li><li><b>55</b><span>SQL migrations</span></li><li><b>24</b><span>tables, with row-level security</span></li><li><b>20/h</b><span>chapter generations per user, rate limited when Redis is configured</span></li></ul><div class="tags" style="margin-top:20px"><span>Next.js 14</span><span>Supabase Postgres</span><span>Row-level security</span><span>Stripe subscriptions</span><span>TipTap</span><span>dnd-kit</span><span>OpenAI</span><span>Claude</span><span>Gemini (covers)</span><span>Upstash</span><span>ElevenLabs</span></div><p class="honest">Known gaps: there is no CI running the tests on each push, the export is DOCX rather than PDF, and rate limiting covers 24 of the 42 routes.</p></div></section>
+  <section class="cs-block reveal"><header><p class="eyebrow">05 · Screens</p><h2>From the live app.</h2></header><div class="cs-body"><div class="gallery"><figure><button type="button" class="browser" data-zoom="../assets/work/chapterai-how.webp" data-caption="ChapterAI: The five-stage workflow" aria-label="Enlarge screenshot: ChapterAI: The five-stage workflow"><div class="browser-bar"><i></i><i></i><i></i><span>chapterai/</span></div><img src="../assets/work/chapterai-how.webp" alt="Screenshot: ChapterAI: The five-stage workflow" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>The five-stage workflow</figcaption></figure><figure><button type="button" class="browser" data-zoom="../assets/work/chapterai-features.webp" data-caption="ChapterAI: Feature overview" aria-label="Enlarge screenshot: ChapterAI: Feature overview"><div class="browser-bar"><i></i><i></i><i></i><span>chapterai/</span></div><img src="../assets/work/chapterai-features.webp" alt="Screenshot: ChapterAI: Feature overview" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>Feature overview</figcaption></figure></div></div></section>
+  </div>
+
+  <nav class="cs-next" aria-label="Next case study">
+    <a href="build-a-book.html"><small>Next case study</small><b>Build a Book →</b></a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> Ben Tzion Elchonen</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <button type="button" class="lightbox-close" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script src="../case.js"></script>
+</body>
+</html>
