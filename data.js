@@ -101,7 +101,7 @@ window.PORTFOLIO = {
       facts: [
         "Orders and positions through Alpaca's paper-trading API",
         "Watchlists, positions and portfolio analytics",
-        "A public demo and a Bot Lab where ten strategies compete",
+        "A public demo, plus a Bot Lab that compares ten strategy bots on simulated prices",
       ],
       stack: ["Next.js", "Convex", "Alpaca", "WebSockets", "Sentry"],
       shot: "vault", host: "vault",

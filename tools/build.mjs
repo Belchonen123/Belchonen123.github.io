@@ -87,6 +87,7 @@ function page(c, i) {
     <a href="../index.html#work">Work</a>
     <a href="../index.html#games">Games</a>
     <a href="../index.html#more">More</a>
+    <a href="../speaking.html">Speaking</a>
     <a href="../index.html#about">About</a>
   </nav>
   <div class="nav-end">
@@ -125,7 +126,7 @@ function page(c, i) {
 
 <footer class="foot">
   <span>© <span id="year">2026</span> Ben Tzion Elchonen</span>
-  <a href="#top">Back to top ↑</a>
+  <span class="foot-links"><a href="../speaking.html">Speaking</a><a href="#top">Back to top ↑</a></span>
 </footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Screenshot">

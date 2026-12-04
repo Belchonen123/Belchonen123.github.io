@@ -344,12 +344,12 @@ export const cases = [
     slug: "actualizer", name: "Actualizer", kind: "AI virtual workers", shot: "actualizer", host: "actualizer",
     live: "https://ai-virtual-workers-platform.vercel.app", code: GH + "Ai-Virtual-Workers-Platform",
     lede: "Describe a job in plain English and an AI worker does it: a voice worker makes the phone call, a browser worker carries out the task on a website. You watch it happen live, and the result comes back as structured fields.",
-    stack: ["Next.js 16", "React 19", "Convex", "Claude", "Retell", "Browser Use Cloud", "Resend", "Twilio / Telnyx SMS"],
+    stack: ["Next.js 16", "React 19", "Convex", "Clerk", "Claude", "Retell", "Browser Use Cloud", "Resend", "Twilio / Telnyx SMS"],
     meta: [
       { k: "Backend", v: "37 tables", s: "about 295 Convex functions" },
       { k: "Tests", v: "46 cases", s: "11 Vitest files on the library code" },
       { k: "Webhooks", v: "3 verified", s: "Retell, Twilio and Resend signatures checked" },
-      { k: "Status", v: "Live prototype", s: "single workspace, no accounts yet" },
+      { k: "Status", v: "Live prototype", s: "signed out is a shared demo; signed in is a private workspace" },
     ],
     problemTitle: "Most office work is a phone call or a web form.",
     problem: [
@@ -391,7 +391,7 @@ export const cases = [
       { n: "46", l: "automated test cases" },
       { n: "5", l: "delivery attempts before a webhook is marked failed" },
     ],
-    note: "Honest status: this is a prototype for one workspace, without user accounts or CI. The tests cover library helpers, not the backend functions.",
+    note: "Honest status: this is a prototype without CI. Signing in gives you a private workspace in the dashboard, but the REST API and webhooks still reach only the shared demo. The tests cover library helpers, not the backend functions.",
     shots: [
       { file: "actualizer-steps", cap: "From template to live run", path: "/" },
       { file: "actualizer-demo", cap: "Interactive demo page", path: "/demo" },
@@ -403,7 +403,7 @@ export const cases = [
   {
     slug: "vault", name: "Vault", kind: "Paper trading platform", shot: "vault", host: "vault",
     live: "https://vault-training.vercel.app", code: GH + "vault-paper-trading",
-    lede: "A trading app you can learn on without losing anything. Orders go to a paper-trading account, prices stream in over a WebSocket, and a public Bot Lab runs ten strategies against each other so you can see which ones hold up.",
+    lede: "A trading app you can learn on without losing anything. Orders go to a paper-trading account, prices stream in over a WebSocket, and a Bot Lab page compares ten strategy bots on simulated prices.",
     stack: ["Next.js 14", "React 18", "Convex", "Alpaca paper API", "WebSockets", "Server-sent events", "Sentry", "lightweight-charts", "Claude"],
     meta: [
       { k: "Backend", v: "29 tables", s: "95 Convex functions, 12 scheduled jobs" },
@@ -414,7 +414,7 @@ export const cases = [
     problemTitle: "You cannot practice trading on a screenshot.",
     problem: [
       "Learning to trade means placing orders, watching them fill and living with the result. Doing that with real money is an expensive way to learn what a limit order is.",
-      "Vault gives the full experience on paper: a mobile-first order ticket, live prices, positions, analytics, alerts and an assistant. The Bot Lab adds a daily, public record of how simple strategies actually perform.",
+      "Vault gives the full experience on paper: a mobile-first order ticket, live prices, positions, analytics, alerts and an assistant. The Bot Lab is a simulation for now: its ten bots run on generated prices, not on market data.",
     ],
     hardTitle: "Live data is unreliable by default.",
     hard: [
@@ -443,20 +443,20 @@ export const cases = [
       "<b>Fill.</b> Order updates come back as server-sent events, so a fill appears without a refresh.",
       "<b>Stream.</b> Prices arrive over a WebSocket and are flushed to the screen at most four times a second per symbol.",
       "<b>Store.</b> Watchlists, alerts, automations and bot results live in Convex and update reactively.",
-      "<b>Compete.</b> Scheduled jobs run ten strategy bots and publish their results in the Bot Lab.",
+      "<b>Compete.</b> Scheduled jobs run ten strategy bots on simulated prices and publish the results in the Bot Lab.",
     ],
     evidence: [
       { n: "29", l: "Convex tables" },
       { n: "12", l: "scheduled jobs" },
-      { n: "10", l: "strategy bots in the public Bot Lab" },
+      { n: "10", l: "strategy bots in the Bot Lab, on simulated prices" },
       { n: "203", l: "TypeScript files, strict mode" },
     ],
-    note: "Honest status: this is a demo on a single shared paper account, with no per-user accounts, no automated tests and no CI yet. When market-data keys are missing it serves simulated prices.",
+    note: "Honest status: this is a demo on a single shared paper account, with no per-user accounts and no CI yet; a small automated test suite was added to the repository in December 2026. The Bot Lab's prices and signals are generated, not real market data. When market-data keys are missing the rest of the app serves simulated prices too.",
     shots: [
       { file: "vault-demo", cap: "Demo dashboard with simulated positions", path: "/demo" },
       { file: "vault-stock", cap: "Stock detail with candlestick chart", path: "/demo/stocks/AAPL" },
       { file: "vault-analytics", cap: "Performance analytics", path: "/demo/analytics" },
-      { file: "vault-lab", cap: "Bot Lab: ten strategies compared", path: "/lab" },
+      { file: "vault-lab", cap: "Bot Lab: ten strategy bots on simulated prices", path: "/lab" },
     ],
   },
 ];

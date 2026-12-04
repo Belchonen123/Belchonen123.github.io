@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking · Ben Tzion Elchonen</title>
+<meta name="description" content="Six talks Ben Tzion Elchonen is available to give on AI agents, healthcare operations software, money-handling code and shipping with AI coding tools. Each one is backed by a product you can open.">
+<link rel="canonical" href="https://belchonen123.github.io/speaking.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Speaking · Ben Tzion Elchonen">
+<meta property="og:description" content="Six talks on AI agents, healthcare operations software and shipping with AI coding tools. Each one is backed by a product you can open.">
+<meta property="og:image" content="https://belchonen123.github.io/assets/shots/actualizer.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23ff6a3d'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#talks">Skip to the talks</a>
+
+<header class="nav">
+  <a class="brand" href="index.html">Ben Tzion Elchonen</a>
+  <nav aria-label="Sections">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#games">Games</a>
+    <a href="index.html#more">More</a>
+    <a href="speaking.html" aria-current="page">Speaking</a>
+    <a href="index.html#about">About</a>
+  </nav>
+  <div class="nav-end">
+    <button class="theme" type="button" aria-label="Switch color theme"><span aria-hidden="true"></span></button>
+    <a class="btn small" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="cs-hero">
+    <a class="crumb" href="index.html">← Home</a>
+    <h1>Talks with <em>receipts.</em></h1>
+    <p class="eyebrow"><span class="dot"></span> Speaking · Available topics</p>
+    <p class="hero-lede" style="margin-top:22px">I speak about building AI agents, healthcare operations software and code that handles money. Every talk is built on a product I shipped, so the audience can open it, read the case study and check the claims.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#book">Invite me to speak</a>
+      <a class="btn ghost" href="#bio">Copy a bio</a>
+    </div>
+    <dl class="cs-meta">
+      <div><dt>Topics</dt><dd>6<small>each tied to a case study</small></dd></div>
+      <div><dt>Formats</dt><dd>Talk or workshop<small>short talk, full session with a live demo, or hands-on</small></dd></div>
+      <div><dt>Based in</dt><dd>Jackson, NJ</dd></div>
+      <div><dt>Demo material</dt><dd>38 live products<small>and 8 games, all on this site</small></dd></div>
+    </dl>
+    <p class="honest">These are topics I am available to speak on. This page is not a list of past appearances.</p>
+  </section>
+
+  <section id="talks" class="section">
+    <header class="section-head">
+      <p class="eyebrow">01 · Topics</p>
+      <h2>Six talks, <em>ready to tailor.</em></h2>
+      <p>Each can be shortened, extended or pointed at your audience. Tell me who is in the room.</p>
+    </header>
+
+    <div class="talks">
+      <article class="talk reveal">
+        <span class="talk-idx">01</span>
+        <div>
+          <h3>AI workers that pick up the phone</h3>
+          <p class="talk-hook">What it takes to let an agent call a real person or drive a real website.</p>
+          <p>A voice-agent demo takes an afternoon. One that survives duplicate webhooks, events arriving out of order and a browser that hangs takes engineering. This talk walks through a live platform where voice and browser workers share one task model, and the three mechanisms that keep it honest: transcripts that merge instead of append, workflow steps claimed with a lease, and deliveries that retry on a schedule.</p>
+        </div>
+        <dl>
+          <div><dt>For</dt><dd>Engineering teams and founders putting agents in front of customers</dd></div>
+          <div><dt>Backed by</dt><dd><a class="link" href="work/actualizer.html">Actualizer</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="talk reveal">
+        <span class="talk-idx">02</span>
+        <div>
+          <h3>Software that fails closed</h3>
+          <p class="talk-hook">Design lessons from Medicaid therapy and home-care operations.</p>
+          <p>In Medicaid operations a bug is an unbilled session or a paid hour nobody reimburses. Using a therapy-clinic platform and a home-care payroll ledger, this talk shows how to put the rules where they bite: authorized units counted at booking, a claim path that opens only when six conditions are all true, and exceptions that cannot be cleared without a written reason. Both systems are demos on made-up records, so the talk is about the design, not about production numbers.</p>
+        </div>
+        <dl>
+          <div><dt>For</dt><dd>Healthcare operators, and health-tech product and engineering leads</dd></div>
+          <div><dt>Backed by</dt><dd><a class="link" href="work/teletherapy.html">Teletherapy</a> <a class="link" href="work/reconcile.html">Reconcile</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="talk reveal">
+        <span class="talk-idx">03</span>
+        <div>
+          <h3>Code that holds other people's money</h3>
+          <p class="talk-hook">Invariants, idempotency and the tests that prove them.</p>
+          <p>Money software is mostly a short list of things that must never happen: paying twice, losing a cent, letting the platform change the deal halfway through. This talk covers how those rules were built into a USDC milestone escrow in Solidity and a double-entry payroll ledger, including a test with a malicious token that tries to re-enter during funding. The escrow is tested but not yet deployed or audited, and the talk says where that line is.</p>
+        </div>
+        <dl>
+          <div><dt>For</dt><dd>Fintech and web3 engineers, and anyone about to write a ledger</dd></div>
+          <div><dt>Backed by</dt><dd><a class="link" href="work/hireforge.html">Hireforge</a> <a class="link" href="work/reconcile.html">Reconcile</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="talk reveal">
+        <span class="talk-idx">04</span>
+        <div>
+          <h3>Twelve pages, one hedgehog</h3>
+          <p class="talk-hook">Making generative pipelines consistent, resumable and hard to break.</p>
+          <p>Ask an image model for twelve pages about the same hedgehog and you get twelve hedgehogs. This talk follows two publishing tools from a one-line idea to a print-ready file: a reference image per character, jobs that render one page and schedule themselves again, errors sorted by kind with a chain of fallback models, and chapters that carry summaries of everything before them. The demo is easy; the pipeline is the work.</p>
+        </div>
+        <dl>
+          <div><dt>For</dt><dd>AI product builders, creative-technology and publishing audiences</dd></div>
+          <div><dt>Backed by</dt><dd><a class="link" href="work/build-a-book.html">Build a Book</a> <a class="link" href="work/chapterai.html">ChapterAI</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="talk reveal">
+        <span class="talk-idx">05</span>
+        <div>
+          <h3>The honest status note</h3>
+          <p class="talk-hook">Shipping fast with AI coding tools, and telling the truth about what you built.</p>
+          <p>AI coding tools make it easy to build a lot, and just as easy to overstate it. This portfolio was checked claim by claim against its own repositories, and eight overstated claims were corrected in public. The talk turns that into a routine any team can use: count from the repository, test the parts that touch money or safety, and end every write-up with a plain note on what is not finished.</p>
+        </div>
+        <dl>
+          <div><dt>For</dt><dd>Engineering leaders, developer communities and founders</dd></div>
+          <div><dt>Backed by</dt><dd><a class="link" href="index.html#work">All eight case studies</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="talk reveal">
+        <span class="talk-idx">06</span>
+        <div>
+          <h3>From web apps to game worlds</h3>
+          <p class="talk-hook">One builder, two engines, and AI characters you can talk to.</p>
+          <p>Web developers rarely cross into game engines, and the trip is shorter than it looks. This talk shows eight games built in Unity 6 and Unreal Engine 5, including an office whose AI residents hold voice conversations and a dungeon defence against an adversary driven by a local AI model. It covers what carries over from web work, what does not, and how one RPG reached more than 30 versions.</p>
+        </div>
+        <dl>
+          <div><dt>For</dt><dd>Game-development meetups, students and AI communities</dd></div>
+          <div><dt>Backed by</dt><dd><a class="link" href="index.html#games">The eight games</a></dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section id="bio" class="cs-block reveal" style="padding-top:0">
+    <header><p class="eyebrow">02 · Bio</p><h2>Paste-ready, <em>in two lengths.</em></h2></header>
+    <div class="cs-body">
+      <div class="bio">
+        <div class="bio-head"><span>Short · 47 words</span><button type="button" class="chip" data-copy="#bio-short">Copy</button></div>
+        <p id="bio-short">Ben Tzion Elchonen is the founder of Actualizer, where AI virtual workers place phone calls and carry out tasks on the web. Based in Jackson, New Jersey, Ben studied AI in Tel Aviv before ChatGPT and now builds and ships software for healthcare operations, publishing and games.</p>
+      </div>
+      <div class="bio">
+        <div class="bio-head"><span>Long · 119 words</span><button type="button" class="chip" data-copy="#bio-long">Copy</button></div>
+        <p id="bio-long">Ben Tzion Elchonen is the founder of Actualizer, where AI virtual workers place phone calls and carry out tasks on the web. Ben studied AI in Tel Aviv before ChatGPT and is based in Jackson, New Jersey. Ben's portfolio holds 38 live products and 8 games built in Unity and Unreal Engine. The work includes a therapy-clinic platform that builds X12 claims, a payroll ledger for home-care agencies, a milestone escrow written in Solidity with 97 automated tests, and two tools that turn an idea into a print-ready book. Every case study ends with a plain note on what is not finished. Ben builds with AI coding tools every day and tests what ships. The portfolio is at belchonen123.github.io.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="cs-block reveal">
+    <header><p class="eyebrow">03 · Booking</p><h2>Invite me <em>to speak.</em></h2></header>
+    <div class="cs-body">
+      <p>Tell me about the event: the audience, the date, the length of the slot and which topic fits. I will reply with an outline shaped for your room.</p>
+      <div class="hero-cta" style="margin-top:8px">
+        <a class="btn" href="https://github.com/Belchonen123/Belchonen123.github.io/issues/new?title=Speaking%20request&amp;body=Event%3A%0AAudience%3A%0ADate%3A%0ALength%20of%20slot%3A%0ATopic%3A%0AHow%20to%20reach%20you%3A" target="_blank" rel="noopener">Send a speaking request ↗</a>
+        <a class="btn ghost" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub profile ↗</a>
+      </div>
+      <p class="honest">The request opens as an issue on GitHub, which is public. Leave out anything private and say how to reach you; I will take it from there.</p>
+    </div>
+  </section>
+
+  <nav class="cs-next" aria-label="See the work">
+    <a href="index.html#work"><small>The proof behind the talks</small><b>Selected work →</b></a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> Ben Tzion Elchonen</span>
+  <span class="foot-links"><a href="index.html">Home</a><a href="#top">Back to top ↑</a></span>
+</footer>
+
+<script src="case.js"></script>
+</body>
+</html>
