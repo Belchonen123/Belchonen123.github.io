@@ -173,7 +173,7 @@ export const cases = [
 
   {
     slug: "chapterai", name: "ChapterAI", kind: "AI writing SaaS", shot: "chapterai", host: "chapterai",
-    live: "https://book-generator-n3hb.vercel.app", code: GH + "Book-Generator",
+    live: "https://chapterai-psi.vercel.app", code: GH + "Book-Generator",
     lede: "A writing studio that takes an author from a rough idea to a manuscript formatted for Amazon KDP: a refined concept, an approved outline, chapters written one at a time, a cover, and a DOCX in the right trim size.",
     stack: ["Next.js 14", "Supabase Postgres", "Row-level security", "Stripe subscriptions", "TipTap", "dnd-kit", "OpenAI", "Claude", "Gemini (covers)", "Upstash", "ElevenLabs"],
     meta: [

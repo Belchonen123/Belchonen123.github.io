@@ -4,32 +4,6 @@ const GH = "https://github.com/Belchonen123/";
 window.PORTFOLIO = {
   featured: [
     {
-      name: "Marriage View", slug: "marriage-view",
-      kind: "Video dating platform",
-      lede: "Dating that starts with intention: marriage-minded singles match on a questionnaire, then meet on a real video date.",
-      facts: [
-        "Questionnaire-based matching, chat and video dates in a LiveKit room",
-        "Phone verification and call alerts by text, plus an installable web app",
-        "In production at marriageview.app",
-      ],
-      stack: ["Next.js", "Supabase", "LiveKit", "Twilio", "OpenAI"],
-      shot: "marriage-view", host: "marriageview.app",
-      live: "https://www.marriageview.app", code: GH + "Marriage-View",
-    },
-    {
-      name: "Teletherapy", slug: "teletherapy",
-      kind: "Healthcare platform",
-      lede: "A growth platform for therapy clinics that accept Medicaid: intake, scheduling, virtual sessions and billing readiness in one workflow.",
-      facts: [
-        "Patient, staff and admin portals with four roles",
-        "X12 claim builder and parsers behind a fail-closed clearinghouse layer",
-        "Video sessions, copay checkout and AI-drafted notes, on synthetic data",
-      ],
-      stack: ["Next.js", "Convex", "Clerk", "Stripe", "Daily.co"],
-      shot: "teletherapy", host: "teletherapy",
-      live: "https://xenodochial-curran-05c215.vercel.app", code: GH + "Teletherapy",
-    },
-    {
       name: "Hireforge", slug: "hireforge",
       kind: "Marketplace + smart contracts",
       lede: "A two-sided marketplace for AI builders where clients pay only when work is done. Each milestone is held by an escrow smart contract.",
@@ -53,7 +27,7 @@ window.PORTFOLIO = {
       ],
       stack: ["Next.js", "Supabase", "Stripe", "TipTap", "OpenAI", "Claude"],
       shot: "chapterai", host: "chapterai",
-      live: "https://book-generator-n3hb.vercel.app", code: GH + "Book-Generator",
+      live: "https://chapterai-psi.vercel.app", code: GH + "Book-Generator",
     },
     {
       name: "Build a Book", slug: "build-a-book",
@@ -69,19 +43,6 @@ window.PORTFOLIO = {
       live: "https://buildabook.org", code: GH + "build-a-book",
     },
     {
-      name: "Reconcile", slug: "reconcile",
-      kind: "Payroll + ledger SaaS",
-      lede: "Payroll that home-care agencies can defend, down to the visit. Built for Medicaid agencies where every paid hour has to match a verified one.",
-      facts: [
-        "Visit-verification reconciliation feeding a double-entry ledger",
-        "Multi-tenant, with idempotent payroll runs and an append-only audit trail",
-        "119 automated test cases; payroll itself is simulated",
-      ],
-      stack: ["Next.js", "Convex", "Clerk", "Vitest"],
-      shot: "caremanager", host: "reconcile",
-      live: "https://caremanager-pro.vercel.app",
-    },
-    {
       name: "Actualizer", slug: "actualizer",
       kind: "AI virtual workers",
       lede: "Hire an AI worker instead of a seat: it places calls, follows scripts and carries out tasks on the web, then reports back.",
@@ -93,19 +54,6 @@ window.PORTFOLIO = {
       stack: ["Next.js", "Convex", "Claude", "Retell", "Browser Use"],
       shot: "actualizer", host: "actualizer",
       live: "https://ai-virtual-workers-platform.vercel.app", code: GH + "Ai-Virtual-Workers-Platform",
-    },
-    {
-      name: "Vault", slug: "vault",
-      kind: "Paper trading platform",
-      lede: "Trade with conviction and risk nothing. A mobile-first trading experience on live market data, built for practice.",
-      facts: [
-        "Orders and positions through Alpaca's paper-trading API",
-        "Watchlists, positions and portfolio analytics",
-        "A public demo, plus a Bot Lab that compares ten strategy bots on simulated prices",
-      ],
-      stack: ["Next.js", "Convex", "Alpaca", "WebSockets", "Sentry"],
-      shot: "vault", host: "vault",
-      live: "https://vault-training.vercel.app", code: GH + "vault-paper-trading",
     },
   ],
 
@@ -121,6 +69,10 @@ window.PORTFOLIO = {
   ],
 
   more: [
+    { name: "Marriage View", cat: "Community", slug: "marriage-view", note: "Dating that starts with intention: marriage-minded singles match on a questionnaire, then meet on a real video date.", shot: "marriage-view", live: "https://www.marriageview.app", code: GH + "Marriage-View" },
+    { name: "Teletherapy", cat: "Healthcare", slug: "teletherapy", note: "A growth platform for therapy clinics that accept Medicaid: intake, scheduling, virtual sessions and billing readiness, on synthetic data.", shot: "teletherapy", live: "https://xenodochial-curran-05c215.vercel.app", code: GH + "Teletherapy" },
+    { name: "Reconcile", cat: "Healthcare", slug: "reconcile", note: "Payroll that home-care agencies can defend, down to the visit; payroll itself is simulated.", shot: "caremanager", live: "https://caremanager-pro.vercel.app" },
+    { name: "Vault", cat: "Tools", slug: "vault", note: "Paper trading on live market data, built for practice: risk nothing.", shot: "vault", live: "https://vault-training.vercel.app", code: GH + "vault-paper-trading" },
     { name: "TanyaHub", cat: "Learning", note: "Everything Tanya in one hub: text, audio, video and an AI study partner.", shot: "tanya", live: "https://tanya-site-seven.vercel.app", code: GH + "Learn-Tanya" },
     { name: "Wellsprings", cat: "Learning", note: "A study companion grounded in chassidus texts, with retrieval and evals.", shot: "wellsprings", live: "https://rebbe.vercel.app" },
     { name: "Open Brain", cat: "AI", note: "A live retrieval demo with a light CRM: ask about today's AI news or my own work.", shot: "open-brain", live: "https://open-brain-five.vercel.app", code: GH + "open-brain" },
@@ -141,7 +93,6 @@ window.PORTFOLIO = {
     { name: "One Less Bill", cat: "Community", note: "A little chesed, a lot of heart: neighbors quietly covering each other's bills.", shot: "one-less-bill", live: "https://one-less-bill.actualizer.chatgpt.site" },
     { name: "Kindred", cat: "Community", note: "Warm, safe voice rooms designed for older adults.", shot: "kindred", live: "https://kindred-hearth.vercel.app" },
     { name: "Actualizer Workforce", cat: "AI", note: "A virtual-worker marketplace: find a job, then prepare a tailored application.", shot: "openseat", live: "https://openseat-hiring-studio.actualizer.chatgpt.site" },
-    { name: "Sounding Board", cat: "AI", note: "Build a chamber of AI characters and have them debate your idea.", shot: "sounding-board", live: "https://bubble-chambers.vercel.app" },
     { name: "Diamond Scout", cat: "Business", note: "Describe the deal you want and a scout researches the overlooked ones.", shot: "diamond-scout", live: "https://diamond-scout-workforce.actualizer.chatgpt.site" },
     { name: "Lumen", cat: "Business", note: "A public credit research dashboard that looks for funding gaps.", shot: "lumen", live: "https://lumen-credit-research-yisrael.actualizer.chatgpt.site" },
     { name: "Fieldwork", cat: "Business", note: "A deal desk for finding and underwriting rehab properties.", shot: "fieldwork", live: "https://fieldwork-lakewood-rehab.actualizer.chatgpt.site" },
