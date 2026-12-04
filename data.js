@@ -13,7 +13,7 @@ window.PORTFOLIO = {
         "Reusable workflow templates for repeat jobs",
       ],
       stack: ["Next.js", "Convex", "Claude", "Retell", "Browser Use"],
-      shot: "actualizer", host: "ai-virtual-workers-platform.vercel.app",
+      shot: "actualizer", host: "actualizer",
       live: "https://ai-virtual-workers-platform.vercel.app", code: GH + "Ai-Virtual-Workers-Platform",
     },
     {
@@ -36,7 +36,7 @@ window.PORTFOLIO = {
       ],
       stack: ["Next.js", "Supabase", "Stripe", "TipTap", "OpenAI", "Claude"],
       shot: "chapterai", host: "chapterai-psi.vercel.app",
-      live: "https://chapterai-psi.vercel.app/", code: GH + "book-generator",
+      live: "https://chapterai-psi.vercel.app/", code: GH + "Book-Generator",
     },
     {
       name: "Build a Book", slug: "build-a-book",
@@ -49,7 +49,7 @@ window.PORTFOLIO = {
       ],
       stack: ["Next.js", "Convex", "Clerk", "Claude", "Gemini"],
       shot: "build-a-book", host: "buildabook.org",
-      live: "https://buildabook.org", code: GH + "buildabook",
+      live: "https://buildabook.org", code: GH + "build-a-book",
     },
     {
       name: "Hireforge", slug: "hireforge",
@@ -98,7 +98,7 @@ window.PORTFOLIO = {
     { name: "Filed", cat: "Business", note: "Turns a dispute into a court-ready small-claims case, step by step.", shot: "filed", live: "https://filed-seven.vercel.app", code: GH + "filed" },
     { name: "Construction Pro", cat: "Business", note: "A blueprint and concrete estimator with materials, rebar and cost breakdowns.", shot: "construction", live: "https://concrete-quote-app.vercel.app" },
     { name: "StorageScout", cat: "Business", note: "Finds overlooked self-storage facilities worth acquiring.", shot: "storagescout", live: "https://storagescout.actualizer.chatgpt.site" },
-    { name: "Snaplist", cat: "Business", note: "A few photos in, a complete eBay listing out.", shot: "snaplist", live: "https://snaplist.actualizer.chatgpt.site" },
+    { name: "SnapList", cat: "Business", note: "A few photos in, a complete eBay listing out.", shot: "snaplist", live: "https://snaplist.actualizer.chatgpt.site" },
     { name: "The Suit Depot", cat: "Client work", note: "Marketing site for Michigan's largest men's suit store.", shot: "suit-depot", live: "https://suit-depot-site.vercel.app", code: GH + "suit-depot-site" },
     { name: "Home Care CRM", cat: "Healthcare", note: "Multi-tenant CRM with electronic visit verification for New York and Michigan.", code: GH + "Home-Care-CRM" },
     { name: "Plan of Care Builder", cat: "Healthcare", note: "Turns Michigan Home Help authorizations into validated plan-of-care files.", live: "https://mdhhs-time-and-task.vercel.app", code: GH + "MDHHS-Time-and-Task" },
