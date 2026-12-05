@@ -35,10 +35,10 @@
     </article>`).join("");
   // Games
   $("#games-grid").innerHTML = games.map((g) => `
-    <button type="button" class="game reveal" data-zoom="assets/games/${g.img}.webp" data-caption="${esc(g.name)} · ${esc(g.engine)}">
+    <a class="game reveal" href="games.html#${g.id}">
       <img src="assets/games/${g.img}.webp" alt="In-game screenshot of ${esc(g.name)}" loading="lazy" decoding="async">
       <div class="game-info"><b>${esc(g.name)}</b><small>${esc(g.engine)}</small><span>${esc(g.note)}</span></div>
-    </button>`).join("");
+    </a>`).join("");
   // More work + filters
   const cats = ["All", ...new Set(more.map((p) => p.cat))];
   $("#filters").innerHTML = cats.map((c, i) => `<button type="button" class="chip" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");

@@ -85,7 +85,7 @@ function page(c, i) {
   <a class="brand" href="../index.html">Ben Tzion Elchonen</a>
   <nav aria-label="Sections">
     <a href="../index.html#work">Work</a>
-    <a href="../index.html#games">Games</a>
+    <a href="../games.html">Games</a>
     <a href="../index.html#more">More</a>
     <a href="../speaking.html">Speaking</a>
     <a href="../index.html#about">About</a>
