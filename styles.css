@@ -352,3 +352,30 @@ a.game { display: block; text-decoration: none; cursor: pointer; }
 .gm .evidence { margin-top: 22px; }
 .gm .honest b { color: var(--ink); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .shot { transition: none; } }
+
+
+/* Keep the same site sections available below the compact games header. */
+.gm-mobile-sections { display: none; }
+@media (max-width: 900px) {
+  .gm-mobile-sections {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1rem;
+    padding: 0 var(--pad);
+    border-bottom: 1px solid var(--line);
+  }
+  .gm-mobile-sections a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .gm-mobile-sections a:is(:hover, :focus-visible, [aria-current="page"]) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}
