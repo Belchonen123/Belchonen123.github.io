@@ -333,3 +333,22 @@ ol.steps, ol.hard { list-style: none; margin: 0; padding: 0; }
 .team-list li:first-child,.books-list li:first-child { border-top: 0;}
 
 
+
+/* ---------- games page (games.html, built by tools/games.mjs) ---------- */
+a.game { display: block; text-decoration: none; cursor: pointer; }
+.games-foot { margin-top: clamp(24px, 3vw, 40px); }
+.dark-band .games-foot .btn { background: var(--band-ink); color: var(--band); border-color: var(--band-ink); }
+.dark-band .games-foot .btn:hover { background: #ff6a3d; border-color: #ff6a3d; color: #16140f; }
+.gm-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.gm-jump .chip { text-decoration: none; }
+.gm { scroll-margin-top: 76px; }
+.gm-lang { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-top: 14px; }
+.gm .cs-body { max-width: 860px; }
+.gm-gallery { margin: 26px 0; }
+.gm-gallery figure:first-child { grid-column: 1 / -1; }
+.shot { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0b0a09; box-shadow: var(--shadow); cursor: zoom-in; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.shot:hover { transform: translateY(-3px); }
+.shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.gm .evidence { margin-top: 22px; }
+.gm .honest b { color: var(--ink); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .shot { transition: none; } }
