@@ -207,6 +207,12 @@ const section = (g, i) => `
     </div>
   </section>`;
 
+const sectionLinks = `<a href="index.html#work">Work</a>
+    <a href="games.html" aria-current="page">Games</a>
+    <a href="index.html#more">More</a>
+    <a href="speaking.html">Speaking</a>
+    <a href="index.html#about">About</a>`;
+
 const desc = "Eight games built in Unity 6 and Unreal Engine 5, with real in-game screenshots, build counts and an honest note on what is unfinished.";
 const html = `<!doctype html>
 <html lang="en">
@@ -234,17 +240,16 @@ const html = `<!doctype html>
 <header class="nav">
   <a class="brand" href="index.html">Ben Tzion Elchonen</a>
   <nav aria-label="Sections">
-    <a href="index.html#work">Work</a>
-    <a href="games.html" aria-current="page">Games</a>
-    <a href="index.html#more">More</a>
-    <a href="speaking.html">Speaking</a>
-    <a href="index.html#about">About</a>
+    ${sectionLinks}
   </nav>
   <div class="nav-end">
     <button class="theme" type="button" aria-label="Switch color theme"><span aria-hidden="true"></span></button>
     <a class="btn small" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </header>
+<nav class="gm-mobile-sections" aria-label="Sections">
+  ${sectionLinks}
+</nav>
 
 <main id="top">
   <section class="cs-hero">
