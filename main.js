@@ -17,9 +17,9 @@
   $('[data-reel="b"]').innerHTML = row(reelShots.slice(half));
   // Pause control for the moving reel
   const reel = $(".reel");
-  $(".reel-toggle").addEventListener("click", (e) => {
-    const paused = reel.classList.toggle("paused");
-    e.currentTarget.textContent = paused ? "Play motion" : "Pause motion";
+  const reelToggle = $(".reel-toggle");
+  if (reel && reelToggle) reelToggle.addEventListener("click", () => {
+    reelToggle.setAttribute("aria-pressed", reel.classList.toggle("paused"));
   });
   // Featured case studies
   $("#cases").innerHTML = featured.map((p, i) => `

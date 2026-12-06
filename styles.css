@@ -384,9 +384,12 @@ a.game { display: block; text-decoration: none; cursor: pointer; }
 :root { --accent-text: #b8300e; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-text: #ff6a3d; } }
 :root[data-theme="dark"] { --accent-text: #ff6a3d; }
-.case-idx, .card-cat, .talk-idx, .gm-lang, .hard li > span, .steps li::before, .link:hover, .crumb:hover { color: var(--accent-text); }
+.case-idx, .card-cat, .talk-idx, .gm-lang, .hard li > span, .steps li::before, .crumb:hover { color: var(--accent-text); }
+.link:not(.quiet):hover { color: var(--accent-text); border-color: var(--accent-text); }
 .reel-wrap { position: relative; }
-.reel:hover .reel-row, .reel.paused .reel-row { animation-play-state: paused; }
+.reel.paused .reel-row { animation-play-state: paused; }
+@media (hover: hover) { .reel:hover .reel-row { animation-play-state: paused; } }
+.reel-toggle[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
 .reel-toggle {
   position: absolute; right: var(--pad); bottom: clamp(8px, 2.4vw, 34px); padding: 8px 14px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer;
