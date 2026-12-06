@@ -35,27 +35,6 @@ export const games = [
     honest: "v0.14 is the last release that passed every gate. Later builds pass the automated checks but still wait on a hands-on input and visual review. v0.33 exists as source only. Townsfolk dialogue can optionally call a cloud AI model; the game rules do not depend on it.",
   },
   {
-    id: "trilion", name: "Tri-LioN²", engine: "Unity 6", lang: "C#",
-    lede: "A third-person science-reasoning game. You run a research institute: fund one of three hypotheses, buy evidence on a tight budget, build a claim and defend it to a council of three lions who do not agree with each other.",
-    shots: [
-      ["g-trilion-station", "Choosing which hypothesis to fund"],
-      ["g-trilion-debrief", "The debrief: five dimensions, never one score"],
-    ],
-    facts: [
-      "Three evidence credits to spend across five fragments, so you cannot see everything",
-      "One simulation, then a claim built on a relationship graph you rearrange by hand",
-      "Your belief before and after the evidence is recorded and shown back to you",
-      "Replay, debrief and fail-forward paths, so a wrong call still teaches something",
-      "Every scenario is labelled fictional, with no treatment claims",
-    ],
-    evidence: [
-      ["29", "versions, v0.2.0 to v0.26.0, between 2 September and 9 October 2026"],
-      ["11,510", "assertions in 35 suites, as stated in the v0.26.0 release report"],
-      ["1", "mission implemented: Restore Cellular Energy"],
-    ],
-    honest: "One mission. The release report marks it as sealed for local use, with science, teaching and accessibility reviews by people still open. The test figures are quoted from that report; I could not recount them, because the full source project was not on the machine this page was built from.",
-  },
-  {
     id: "catacomb", name: "Catacomb Sovereign", engine: "Unity 6", lang: "C#",
     lede: "A dungeon crawl and a base defence in one. Recover a forge core from two six-room floors, put workers to building turrets and barricades, then hold the sanctuary through a three-night siege that ends with a boss.",
     shots: [
@@ -213,7 +192,7 @@ const sectionLinks = `<a href="index.html#work">Work</a>
     <a href="speaking.html">Speaking</a>
     <a href="index.html#about">About</a>`;
 
-const desc = "Eight games built in Unity 6 and Unreal Engine 5, with real in-game screenshots, build counts and an honest note on what is unfinished.";
+const desc = "Seven games built in Unity 6 and Unreal Engine 5, with real in-game screenshots, build counts and an honest note on what is unfinished.";
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -256,10 +235,10 @@ const html = `<!doctype html>
     <a class="crumb" href="index.html">← Home</a>
     <h1>Worlds built for <em>the fun of it.</em></h1>
     <p class="eyebrow"><span class="dot"></span> Games · Unity and Unreal Engine</p>
-    <p class="hero-lede" style="margin-top:22px">Eight games, made between September and November 2026 with AI coding agents, the same way I build everything else on this site. Each one went through the same loop many times: build, run the checks, package, repeat. The numbers on this page are counted from the project folders.</p>
+    <p class="hero-lede" style="margin-top:22px">Seven games, made between September and November 2026 with AI coding agents, the same way I build everything else on this site. Each one went through the same loop many times: build, run the checks, package, repeat. The numbers on this page are counted from the project folders.</p>
     <dl class="cs-meta">
-      <div><dt>Games</dt><dd>${games.length}<small>five in Unreal Engine, three in Unity</small></dd></div>
-      <div><dt>Versioned builds</dt><dd>${builds}<small>across seven of the games</small></dd></div>
+      <div><dt>Games</dt><dd>${games.length}<small>five in Unreal Engine, two in Unity</small></dd></div>
+      <div><dt>Versioned builds</dt><dd>${builds}<small>across six of the games</small></dd></div>
       <div><dt>Code</dt><dd>C++ and C#<small>no gameplay Blueprints in the Unreal projects</small></dd></div>
       <div><dt>Screenshots</dt><dd>In-game<small>captured from the running games</small></dd></div>
     </dl>
