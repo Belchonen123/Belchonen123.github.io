@@ -69,8 +69,16 @@ function page(c, i) {
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(c.name)} — case study">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}assets/shots/${c.shot}.webp">
+<meta property="og:url" content="${SITE}work/${c.slug}.html">
+<meta property="og:site_name" content="Ben Tzion Elchonen">
+<meta property="og:image" content="${SITE}assets/og/${c.slug}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Screenshot of ${esc(c.name)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}assets/og/${c.slug}.jpg">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#100f0d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23ff6a3d'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,6 +103,13 @@ function page(c, i) {
     <a class="btn small" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </header>
+<nav class="gm-mobile-sections" aria-label="Sections">
+    <a href="../index.html#work">Work</a>
+    <a href="../games.html">Games</a>
+    <a href="../index.html#more">More</a>
+    <a href="../speaking.html">Speaking</a>
+    <a href="../index.html#about">About</a>
+  </nav>
 
 <main id="top">
   <section class="cs-hero">
@@ -145,6 +160,7 @@ mkdirSync(join(root, "work"), { recursive: true });
 cases.forEach((c, i) => {
   for (const s of c.shots) if (!existsSync(join(root, "assets/work", s.file + ".webp"))) throw new Error(`${c.slug}: missing screenshot ${s.file}`);
   if (!existsSync(join(root, "assets/shots", c.shot + ".webp"))) throw new Error(`${c.slug}: missing hero ${c.shot}`);
+  if (!existsSync(join(root, "assets/og", c.slug + ".jpg"))) throw new Error(`${c.slug}: missing link-preview image; run node tools/social.mjs`);
   writeFileSync(join(root, "work", c.slug + ".html"), page(c, i));
   console.log("built work/" + c.slug + ".html");
 });
