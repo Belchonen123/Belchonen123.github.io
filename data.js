@@ -79,7 +79,6 @@ window.PORTFOLIO = {
     { name: "Windhaven", id: "windhaven", engine: "Unity 6", img: "windhaven", note: "An original town-and-dungeon RPG with a settlement mode. 30 versioned builds, each run through its automated rule checks." },
     { name: "Manhattan: After Hours", id: "manhattan", engine: "Unreal Engine 5", img: "manhattan-2", note: "Driving and on-foot missions through a neon Midtown, with modeled cars and a contract system." },
     { name: "Skyline Sprint", id: "skyline", engine: "Unreal Engine 5", img: "skyline", note: "A rooftop endless runner with four difficulty levels and a second world set in space." },
-    { name: "Tri-LioN²", id: "trilion", engine: "Unity 6", img: "trilion", note: "A science-reasoning game: fund hypotheses, weigh evidence and defend your conclusion." },
     { name: "Rafi's Quest", id: "rafi", engine: "Unreal Engine 5", img: "rafis-quest", note: "A jungle action-adventure with a squad, sword skills and 14 packaged builds." },
     { name: "Actualizers HQ", id: "hq", engine: "Unreal Engine 5", img: "lounge", note: "A walkable office where you talk with AI characters by text or push-to-talk voice. An editor preview, not a packaged game." },
     { name: "Catacomb Sovereign", id: "catacomb", engine: "Unity 6", img: "catacomb", note: "A dungeon crawl and base defence: build turrets, then hold through a three-night siege." },
