@@ -354,7 +354,7 @@ a.game { display: block; text-decoration: none; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .shot { transition: none; } }
 
 
-/* Keep the same site sections available below the compact games header. */
+/* Keep the same site sections available below the compact header on phones (every page). */
 .gm-mobile-sections { display: none; }
 @media (max-width: 900px) {
   .gm-mobile-sections {
@@ -379,3 +379,27 @@ a.game { display: block; text-decoration: none; cursor: pointer; }
     text-underline-offset: .2em;
   }
 }
+
+/* ---------- polish pass: readable accent for small text, reel pause, 404 ---------- */
+:root { --accent-text: #b8300e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-text: #ff6a3d; } }
+:root[data-theme="dark"] { --accent-text: #ff6a3d; }
+.case-idx, .card-cat, .talk-idx, .gm-lang, .hard li > span, .steps li::before, .crumb:hover { color: var(--accent-text); }
+.link:not(.quiet):hover { color: var(--accent-text); border-color: var(--accent-text); }
+.reel-wrap { position: relative; }
+.reel.paused .reel-row { animation-play-state: paused; }
+@media (hover: hover) { .reel:hover .reel-row { animation-play-state: paused; } }
+.reel-toggle[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.reel-toggle {
+  position: absolute; right: var(--pad); bottom: clamp(8px, 2.4vw, 34px); padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer;
+  font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+}
+.reel-toggle:hover { color: var(--ink); border-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .reel-toggle { display: none; } }
+.nf { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
+.nf-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: clamp(32px, 5vw, 56px); }
+.nf-links a { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 18px 18px 20px; text-decoration: none; transition: border-color .15s; }
+.nf-links a:hover { border-color: var(--ink); }
+.nf-links b { display: block; font: 400 28px/1.1 var(--serif); letter-spacing: -.01em; }
+.nf-links span { display: block; font-size: 14.5px; line-height: 1.45; color: var(--muted); margin-top: 6px; }

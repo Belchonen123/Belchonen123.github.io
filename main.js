@@ -15,6 +15,12 @@
   const row = (ids) => [...ids, ...ids].map((id) => `<img src="${shot(id)}" alt="" loading="lazy" decoding="async">`).join("");
   $('[data-reel="a"]').innerHTML = row(reelShots.slice(0, half));
   $('[data-reel="b"]').innerHTML = row(reelShots.slice(half));
+  // Pause control for the moving reel
+  const reel = $(".reel");
+  const reelToggle = $(".reel-toggle");
+  if (reel && reelToggle) reelToggle.addEventListener("click", () => {
+    reelToggle.setAttribute("aria-pressed", reel.classList.toggle("paused"));
+  });
   // Featured case studies
   $("#cases").innerHTML = featured.map((p, i) => `
     <article class="case reveal">

@@ -204,8 +204,16 @@ const html = `<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Games — Ben Tzion Elchonen">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="${SITE}assets/games/g-windhaven-town.webp">
+<meta property="og:url" content="${SITE}games.html">
+<meta property="og:site_name" content="Ben Tzion Elchonen">
+<meta property="og:image" content="${SITE}assets/og/games.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="In-game screenshot of Windhaven, a town-and-dungeon RPG">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}assets/og/games.jpg">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#100f0d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23ff6a3d'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
