@@ -403,3 +403,6 @@ a.game { display: block; text-decoration: none; cursor: pointer; }
 .nf-links a:hover { border-color: var(--ink); }
 .nf-links b { display: block; font: 400 28px/1.1 var(--serif); letter-spacing: -.01em; }
 .nf-links span { display: block; font-size: 14.5px; line-height: 1.45; color: var(--muted); margin-top: 6px; }
+
+/* T-037: plain case-study links when JavaScript is off (main.js draws the cards otherwise) */
+.cases-static { display: grid; gap: 14px; padding-left: 1.2em; max-width: 70ch; }
