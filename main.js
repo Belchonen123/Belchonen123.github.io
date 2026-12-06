@@ -54,7 +54,7 @@
         ? `<button type="button" class="card-thumb" data-zoom="${shot(p.shot)}" data-caption="${esc(p.name)}" aria-label="Enlarge screenshot of ${esc(p.name)}"><img src="${shot(p.shot)}" alt="" loading="lazy" decoding="async"></button>`
         : `<div class="card-thumb blank" aria-hidden="true">${esc(p.name[0])}</div>`}
       <div class="card-body">
-        <span class="card-cat">${esc(p.cat)}</span>
+        <span class="card-cat">${esc(p.cat)} · ${p.live ? "Live" : "Code only"}</span>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.note)}</p>
         ${links(p)}
