@@ -406,3 +406,10 @@ a.game { display: block; text-decoration: none; cursor: pointer; }
 
 /* T-037: plain case-study links when JavaScript is off (main.js draws the cards otherwise) */
 .cases-static { display: grid; gap: 14px; padding-left: 1.2em; max-width: 70ch; }
+
+/* ---------- demo clips on case-study pages ---------- */
+.clip { margin: 0; }
+.clip .browser { display: block; cursor: default; }
+.clip .browser:hover { transform: none; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: var(--surface); }
+.clip figcaption { font: 400 12.5px/1.5 var(--mono); color: var(--muted); margin-top: 10px; }
