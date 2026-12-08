@@ -404,7 +404,7 @@ export const cases = [
     slug: "vault", name: "Vault", kind: "Paper trading platform", shot: "vault", host: "vault",
     live: "https://vault-training.vercel.app", code: GH + "vault-paper-trading",
     lede: "A trading app you can learn on without losing anything. Orders go to a paper-trading account, prices refresh every five seconds through the server, and an autopilot can test eight trading methods side by side on real SPY prices.",
-    stack: ["Next.js 14", "React 18", "Convex", "Alpaca paper API", "Server-sent events", "Sentry", "lightweight-charts", "Claude"],
+    stack: ["Next.js 16", "React 19", "Convex", "Alpaca paper API", "Server-sent events", "Sentry", "lightweight-charts", "Claude"],
     meta: [
       { k: "Backend", v: "32 tables", s: "103 Convex functions, 13 scheduled jobs" },
       { k: "Prices", v: "5 s", s: "polled through a server route; keys stay off the browser" },
@@ -416,6 +416,11 @@ export const cases = [
       "Learning to trade means placing orders, watching them fill and living with the result. Doing that with real money is an expensive way to learn what a limit order is.",
       "Vault gives the full experience on paper: a mobile-first order ticket, market prices, positions, analytics, alerts and an assistant. The Bot Lab is a simulation and says so on every page: its ten bots run on generated prices, not on market data.",
     ],
+    clip: {
+      host: "vault-training.vercel.app/demo", title: "The public demo, start to finish.",
+      label: "Screen recording of Vault's public demo: the portfolio dashboard, the positions table and a stock chart",
+      cap: "Recorded 8 December 2026 from the live site's public demo, in real time. The portfolio chart changes range, the page scrolls to the positions table, and one position opens to its price chart. Every number in it is simulated demo data, as the banner at the top says; no order is placed. Silent, 18 seconds.",
+    },
     hardTitle: "An open demo has to be safe by default.",
     hard: [
       { h: "Keeping broker keys out of the browser", p: "The first version opened a WebSocket to the broker from the browser, so any key given to that stream would have shipped to every visitor. Prices now come from a server route polled every five seconds and are labelled delayed. Slower, and safe. Orders are checked on the server too, with a limit on how fast one visitor can send them." },
@@ -448,7 +453,7 @@ export const cases = [
     ],
     evidence: [
       { n: "32", l: "Convex tables" },
-      { n: "34", l: "automated tests: indicators, backtests, order checks, autopilot" },
+      { n: "37", l: "automated tests: indicators, backtests, order checks, autopilot" },
       { n: "10", l: "strategy bots in the Bot Lab, on simulated prices" },
       { n: "222", l: "TypeScript files, strict mode" },
     ],

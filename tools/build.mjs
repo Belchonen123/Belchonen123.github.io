@@ -56,8 +56,15 @@ const browser = (src, host, caption, eager) =>
 function page(c, i) {
   const next = cases[(i + 1) % cases.length];
   const desc = c.lede.replace(/<[^>]+>/g, "");
-  const block = (num, label, title, body) =>
-    `<section class="cs-block reveal"><header><p class="eyebrow">${num} · ${label}</p><h2>${title}</h2></header><div class="cs-body">${body}</div></section>`;
+  let n = 0; // sections are numbered in the order they appear, so an optional one shifts the rest
+  const block = (label, title, body) =>
+    `<section class="cs-block reveal"><header><p class="eyebrow">${String(++n).padStart(2, "0")} · ${label}</p><h2>${title}</h2></header><div class="cs-body">${body}</div></section>`;
+  // Optional demo clip (c.clip): files come from `node tools/clip.mjs <slug> <scratch-dir>`; python tools/check_clip.py checks them.
+  const clip = (v) =>
+    `<figure class="clip"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>${esc(v.host)}</span></div>` +
+    `<video controls muted playsinline loop preload="none" width="960" height="600" poster="../assets/clips/${c.slug}-poster.webp" aria-label="${esc(v.label)}">` +
+    `<source src="../assets/clips/${c.slug}.webm" type="video/webm"><source src="../assets/clips/${c.slug}.mp4" type="video/mp4">` +
+    `<a href="../assets/clips/${c.slug}.mp4">Download the recording (MP4)</a></video></div><figcaption>${esc(v.cap)}</figcaption></figure>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -127,11 +134,11 @@ function page(c, i) {
   <div class="cs-shot">${browser(`../assets/shots/${c.shot}.webp`, c.host, `${c.name}, home page`, true)}</div>
 
   <div id="story">
-  ${block("01", "The problem", c.problemTitle, c.problem.map((p) => `<p>${p}</p>`).join(""))}
-  ${block("02", "What was hard", c.hardTitle, `<ol class="hard">${c.hard.map((h, k) => `<li><span>${String.fromCharCode(65 + k)}</span><div><h3>${h.h}</h3><p>${h.p}</p></div></li>`).join("")}</ol>`)}
-  ${block("03", "How it works", c.howTitle, diagram(c.diagram, c.name) + `<ol class="steps">${c.steps.map((s) => `<li>${s}</li>`).join("")}</ol>`)}
-  ${block("04", "Evidence", "What you can check.", `<ul class="evidence">${c.evidence.map((e) => `<li><b>${esc(e.n)}</b><span>${e.l}</span></li>`).join("")}</ul><div class="tags" style="margin-top:20px">${c.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>${c.note ? `<p class="honest">${c.note}</p>` : ""}`)}
-  ${c.shots.length ? block("05", "Screens", "From the live app.", `<div class="gallery">${c.shots.map((s) => `<figure>${browser(`../assets/work/${s.file}.webp`, c.host + (s.path || ""), `${c.name}: ${s.cap}`)}<figcaption>${esc(s.cap)}</figcaption></figure>`).join("")}</div>`) : ""}
+  ${block("The problem", c.problemTitle, c.problem.map((p) => `<p>${p}</p>`).join(""))}${c.clip ? "\n  " + block("Watch it", esc(c.clip.title), clip(c.clip)) : ""}
+  ${block("What was hard", c.hardTitle, `<ol class="hard">${c.hard.map((h, k) => `<li><span>${String.fromCharCode(65 + k)}</span><div><h3>${h.h}</h3><p>${h.p}</p></div></li>`).join("")}</ol>`)}
+  ${block("How it works", c.howTitle, diagram(c.diagram, c.name) + `<ol class="steps">${c.steps.map((s) => `<li>${s}</li>`).join("")}</ol>`)}
+  ${block("Evidence", "What you can check.", `<ul class="evidence">${c.evidence.map((e) => `<li><b>${esc(e.n)}</b><span>${e.l}</span></li>`).join("")}</ul><div class="tags" style="margin-top:20px">${c.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>${c.note ? `<p class="honest">${c.note}</p>` : ""}`)}
+  ${c.shots.length ? block("Screens", "From the live app.", `<div class="gallery">${c.shots.map((s) => `<figure>${browser(`../assets/work/${s.file}.webp`, c.host + (s.path || ""), `${c.name}: ${s.cap}`)}<figcaption>${esc(s.cap)}</figcaption></figure>`).join("")}</div>`) : ""}
   </div>
 
   <nav class="cs-next" aria-label="Next case study">
@@ -160,6 +167,7 @@ mkdirSync(join(root, "work"), { recursive: true });
 cases.forEach((c, i) => {
   for (const s of c.shots) if (!existsSync(join(root, "assets/work", s.file + ".webp"))) throw new Error(`${c.slug}: missing screenshot ${s.file}`);
   if (!existsSync(join(root, "assets/shots", c.shot + ".webp"))) throw new Error(`${c.slug}: missing hero ${c.shot}`);
+  if (c.clip) for (const e of [".webm", ".mp4", "-poster.webp"]) if (!existsSync(join(root, "assets/clips", c.slug + e))) throw new Error(`${c.slug}: missing clip file ${c.slug}${e}; run node tools/clip.mjs ${c.slug} <scratch-dir>`);
   if (!existsSync(join(root, "assets/og", c.slug + ".jpg"))) throw new Error(`${c.slug}: missing link-preview image; run node tools/social.mjs`);
   writeFileSync(join(root, "work", c.slug + ".html"), page(c, i));
   console.log("built work/" + c.slug + ".html");

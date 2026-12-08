@@ -2,6 +2,7 @@
 // debugging port) and encodes it with ffmpeg. Nothing to install: Chrome, ffmpeg and Node 22.
 //
 //   node tools/clip.mjs open-brain <scratch-dir>
+//   node tools/clip.mjs vault <scratch-dir>
 //
 // Writes assets/clips/<name>.webm, .mp4 and -poster.webp. The scratch dir holds the throwaway
 // browser profile and the raw frames; keep it outside the repo.
@@ -30,7 +31,31 @@ const recipes = {
       await b.sleep(13500);
     },
   },
+  // Vault's public demo: seeded positions and illustrative prices, no sign-in. Only range
+  // buttons and one position link are pressed; b.click refuses anything on the FORBIDDEN list.
+  vault: {
+    url: "https://vault-training.vercel.app/demo",
+    settle: 6000,
+    async run(b) {
+      await b.sleep(1500);
+      await b.click("button", "1Y");
+      await b.sleep(1400);
+      await b.click("button", "1W");
+      await b.sleep(1200);
+      await b.scrollTo(`[...document.querySelectorAll("h2,h3")].find((e) => e.textContent.trim() === "Positions")`, 1500);
+      await b.sleep(1900);
+      await b.click("table a", "NVDA");
+      await b.sleep(3600);
+      await b.click("button", "1M");
+      await b.sleep(1500);
+      await b.click("button", "1Y");
+      await b.sleep(2600);
+    },
+  },
 };
+
+// Text of any control a recording must never press: orders, alerts, watchlists, calls, messages.
+const FORBIDDEN = /buy|sell|order|alert|watchlist|call|send|run task|sign|submit|delete|save/i;
 
 const name = process.argv[2], scratch = process.argv[3];
 const recipe = recipes[name];
@@ -58,7 +83,20 @@ ws.addEventListener("message", (m) => {
     send("Page.screencastFrameAck", { sessionId: d.params.sessionId });
   }
 });
-const b = { send, sleep, ev: async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result?.value };
+const ev = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result?.value;
+const b = {
+  send, sleep, ev,
+  // Clicks the first visible element matching the selector whose text is exactly `text`.
+  async click(selector, text) {
+    if (FORBIDDEN.test(text)) throw new Error(`refusing to press "${text}"`);
+    const r = await ev(`(() => { const e = [...document.querySelectorAll(${JSON.stringify(selector)})].find((e) => e.textContent.trim() === ${JSON.stringify(text)} && e.offsetParent); if (!e) return "missing"; if (${FORBIDDEN}.test(e.getAttribute("aria-label") || "")) return "forbidden"; e.click(); return "ok"; })()`);
+    if (r !== "ok") throw new Error(`click ${selector} "${text}": ${r}`);
+  },
+  // Eased scroll that brings the element a little below the top of the window.
+  async scrollTo(elExpr, ms) {
+    await ev(`new Promise((done) => { const e = ${elExpr}; const from = scrollY, to = Math.max(0, from + e.getBoundingClientRect().top - 90), t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / ${ms}), q = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo(0, from + (to - from) * q); k < 1 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); })`);
+  },
+};
 
 try {
   await send("Page.enable");
