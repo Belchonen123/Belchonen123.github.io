@@ -413,3 +413,16 @@ a.game { display: block; text-decoration: none; cursor: pointer; }
 .clip .browser:hover { transform: none; }
 .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: var(--surface); }
 .clip figcaption { font: 400 12.5px/1.5 var(--mono); color: var(--muted); margin-top: 10px; }
+
+
+/* Portfolio introduction and current work */
+.portfolio-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .58fr); align-items: center; gap: clamp(24px, 5vw, 72px); }
+.portfolio-portrait { margin: 0; width: min(100%, 412px); justify-self: end; }
+.portfolio-portrait img { width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow); }
+.portfolio-current { margin-bottom: clamp(32px, 6vw, 76px); padding: clamp(16px, 3vw, 30px); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.portfolio-current h3 { font: 400 clamp(25px, 3.4vw, 38px)/1.1 var(--serif); margin-bottom: 12px; }
+.portfolio-current ul { display: grid; gap: 8px; }
+@media (max-width: 760px) {
+  .portfolio-hero { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-portrait { justify-self: start; width: min(100%, 350px); }
+}

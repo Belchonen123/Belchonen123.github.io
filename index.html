@@ -53,19 +53,23 @@
   </nav>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero portfolio-hero" aria-labelledby="portfolio-title">
+    <div class="portfolio-hero-copy">
     <p class="eyebrow"><span class="dot"></span> AI virtual workforce architect</p>
-    <h1>Software,<br><em>shipped.</em></h1>
-    <p class="hero-lede">I'm Ben Tzion Elchonen. I design AI workers that do real operational work (they answer calls, run browser tasks and draft the paperwork) and hand a person a clean result to approve. I came up through healthcare operations, so I build for the places where work breaks: intake, follow-up and back-office loops that need an audit trail and a human sign-off. Every project below says whether it is live; the live ones open in one click.</p>
+    <h1 id="portfolio-title">Software,<br><em>shipped.</em></h1>
+    <p class="hero-lede">I'm Ben Tzion Elchonen. I build AI workers that answer calls, work across websites and prepare paperwork for a person to review. My background in healthcare operations shapes the way I build: show the evidence, flag exceptions and keep people in control of consequential decisions.</p>
     <div class="hero-cta">
       <a class="btn" href="#work">See the work</a>
       <a class="btn ghost" href="#team">Meet the team</a>
     </div>
     <dl class="stats">
-      <div><dt>38</dt><dd>live apps, each link checked</dd></div>
+      <div><dt>6</dt><dd>featured case studies</dd></div>
       <div><dt>7</dt><dd>games in Unity and Unreal</dd></div>
-      <div><dt>30</dt><dd>public repositories</dd></div>
     </dl>
+    </div>
+    <figure class="portfolio-portrait">
+      <img src="assets/ben-elchonen-portrait.jpg" alt="Ben Tzion Elchonen" width="1254" height="1254" fetchpriority="high" decoding="async">
+    </figure>
   </section>
 
   <div class="reel-wrap">
@@ -128,8 +132,16 @@
     <header class="section-head">
       <p class="eyebrow">03 · Selected work</p>
       <h2>Six products, <em>end to end.</em></h2>
-      <p>Each went from idea to a deployed app. Each card links to a case study: the problem, what was hard, how it works and what is not finished.</p>
+      <p>What each product does, what you can try, and where the work is still in progress.</p>
     </header>
+    <aside class="portfolio-current" aria-labelledby="portfolio-current-title">
+      <h3 id="portfolio-current-title">What I’m building now</h3>
+      <ul>
+        <li><strong>Healthcare automation:</strong> A managed-care claim review workflow has run an initial test and is awaiting biller review. A separate bad-debt workflow prepares evidence for human approval.</li>
+        <li><strong>Resident refunds:</strong> The workflow is mapped. Posting and payee rules are still under review before the build moves forward.</li>
+        <li><strong>OpenSeat:</strong> The job board and drafting workflow are in place. Application delivery is a separate step, not implied by a saved draft.</li>
+      </ul>
+    </aside>
     <div class="cases" id="cases"></div>
     <noscript>
       <ul class="cases-static">
@@ -138,7 +150,7 @@
         <li><a class="link" href="work/chapterai.html">ChapterAI</a>: from a rough idea to a manuscript ready for Amazon KDP.</li>
         <li><a class="link" href="work/build-a-book.html">Build a Book</a>: one line in, a finished picture book out.</li>
         <li><a class="link" href="work/hireforge.html">Hireforge</a>: a two-sided marketplace for AI builders where clients pay only when work is done.</li>
-        <li><a class="link" href="work/actualizer-workforce.html">Actualizer Workforce</a>: a virtual-worker marketplace; find a job, then prepare a tailored application.</li>
+        <li><a class="link" href="work/actualizer-workforce.html">OpenSeat</a>: a job discovery and application-drafting workspace with human review.</li>
       </ul>
     </noscript>
   </section>
@@ -151,7 +163,7 @@
     <ul class="books-list">
       <li><strong>Building the AI Virtual Worker</strong> — published on Kindle</li>
       <li><strong>The Digital Staff</strong> — paperback, submitted to Amazon KDP</li>
-      <li><strong>The AI Receptionist</strong> and <strong>The Follow-Up Engine</strong> — written and illustrated; drafts on Amazon KDP, not yet published</li>
+      <li><strong>The AI Receptionist</strong> and <strong>The Follow-Up Engine</strong> — manuscripts in editorial review</li>
     </ul>
   </section>
 
