@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing · Ben Tzion Elchonen</title>
+<meta name="description" content="Four short technical notes from Ben Tzion Elchonen's own projects: a video that would not play, a portfolio checked against its repositories, a token built to attack an escrow, and a release after 212 days.">
+<link rel="canonical" href="https://belchonen123.github.io/writing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Writing · Ben Tzion Elchonen">
+<meta property="og:description" content="Four short technical notes, each traced to a commit, a test or a build report.">
+<meta property="og:url" content="https://belchonen123.github.io/writing.html">
+<meta property="og:site_name" content="Ben Tzion Elchonen">
+<meta property="og:image" content="https://belchonen123.github.io/assets/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Software, shipped. Ben Tzion Elchonen: AI agents, healthcare software, publishing tools and games.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://belchonen123.github.io/assets/og/site.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#100f0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23ff6a3d'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#notes">Skip to the notes</a>
+
+<header class="nav">
+  <a class="brand" href="index.html">Ben Tzion Elchonen</a>
+  <nav aria-label="Sections">
+    <a href="index.html#work">Work</a>
+    <a href="games.html">Games</a>
+    <a href="index.html#more">More</a>
+    <a href="speaking.html">Speaking</a>
+    <a href="writing.html" aria-current="page">Writing</a>
+    <a href="index.html#about">About</a>
+  </nav>
+  <div class="nav-end">
+    <button class="theme" type="button" aria-label="Switch color theme"><span aria-hidden="true"></span></button>
+    <a class="btn small" href="https://github.com/Belchonen123" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+<nav class="gm-mobile-sections" aria-label="Sections">
+    <a href="index.html#work">Work</a>
+    <a href="games.html">Games</a>
+    <a href="index.html#more">More</a>
+    <a href="speaking.html">Speaking</a>
+    <a href="writing.html" aria-current="page">Writing</a>
+    <a href="index.html#about">About</a>
+  </nav>
+
+<main id="top">
+  <section class="cs-hero">
+    <a class="crumb" href="index.html">← Home</a>
+    <h1>Notes from <em>the work.</em></h1>
+    <p class="eyebrow"><span class="dot"></span> Writing · Four short notes</p>
+    <p class="hero-lede" style="margin-top:22px">Short write-ups of things that went wrong, or nearly did, in my own projects. Each one comes from a commit, a test or a build report, and each ends with what I did not check.</p>
+    <ol class="note-index" id="notes">
+      <li><a href="#video-range"><span>01</span> The video that would not play</a></li>
+      <li><a href="#count-from-the-repo"><span>02</span> Counting from the repository</a></li>
+      <li><a href="#malicious-token"><span>03</span> A token built to attack its own escrow</a></li>
+      <li><a href="#staged-release"><span>04</span> Releasing after 212 days</a></li>
+    </ol>
+    <p class="honest">These are notes on this site, not published articles or talks. I build with a team of AI coding agents, and they did much of the work described here, including the checking.</p>
+  </section>
+
+  <section id="video-range" class="cs-block note reveal">
+    <header><p class="eyebrow">01 · Video</p><h2>The video that <em>would not play.</em></h2></header>
+    <div class="cs-body">
+      <p>The demo clips on this site are recorded without a screen recorder. Headless Chrome streams JPEG frames of a live page over its debugging port, and ffmpeg turns the frames into an 18-second silent clip at 960 by 600, once as WebM and once as MP4.</p>
+      <p>The first WebM would not play in Chrome. The cause was colour range: JPEG frames are full-range, the encoder kept that, and Chrome refused to decode the full-range VP9 file. One argument in the scaling filter fixed it:</p>
+      <pre class="snip"><code>scale=960:600:flags=lanczos:out_range=tv,format=yuv420p</code></pre>
+      <p>The useful part came after the fix. The clip has a checker script for size, length and silence, written before the clip was recorded. It gained one more line: ffprobe must report limited range, or the check fails. The script now runs 44 checks across two clips. A browser taught the rule once, and a script that needs no browser enforces it on every clip after that.</p>
+      <p class="honest">Not checked: Safari and Firefox. The clips were played in headless Chrome only, at desktop and phone widths.</p>
+      <p class="note-src"><b>Source</b> <a class="link" href="https://github.com/Belchonen123/Belchonen123.github.io/blob/main/tools/clip.mjs" target="_blank" rel="noopener">tools/clip.mjs ↗</a> <a class="link quiet" href="https://github.com/Belchonen123/Belchonen123.github.io/blob/main/tools/check_clip.py" target="_blank" rel="noopener">tools/check_clip.py ↗</a> <a class="link quiet" href="work/open-brain.html">The Open Brain clip</a></p>
+    </div>
+  </section>
+
+  <section id="count-from-the-repo" class="cs-block note reveal">
+    <header><p class="eyebrow">02 · Honesty</p><h2>Counting from <em>the repository.</em></h2></header>
+    <div class="cs-body">
+      <p>When the case studies on this site were written, every claim on the home page was checked against the code it described. The cards for eight projects said more than the code did, and all eight were changed.</p>
+      <p>Some were features that were not there. Two cards claimed billing or payments; in both projects the payment code was never called. One card promised direct deposit that was never built. Some were numbers written from memory: one test count said 59 when the repository holds 97, and another said 479 when a search found 459. "40+ live products" became 38 live products, which is the number of entries in the site's data file with a live link.</p>
+      <p>Three habits came out of it. A number goes on the site only if something on disk can produce it, a test run or a count of files. Every case study ends with a plain status note saying what is not built. And where a number can drift, a script checks it: the home page's count of live apps has to equal the unique live links in the data file, or the check fails.</p>
+      <p>AI coding tools make this more necessary, not less. They write quickly and describe what they wrote with confidence, and a description is not a test.</p>
+      <p class="honest">Not finished: the link check confirms that each address answers. It does not confirm that each app still works end to end.</p>
+      <p class="note-src"><b>Source</b> <a class="link" href="https://github.com/Belchonen123/Belchonen123.github.io/commit/bf0900d" target="_blank" rel="noopener">The correcting commit ↗</a> <a class="link quiet" href="https://github.com/Belchonen123/Belchonen123.github.io/blob/main/tools/check_cohesion.py" target="_blank" rel="noopener">tools/check_cohesion.py ↗</a> <a class="link quiet" href="speaking.html">The talk on this</a></p>
+    </div>
+  </section>
+
+  <section id="malicious-token" class="cs-block note reveal">
+    <header><p class="eyebrow">03 · Money</p><h2>A token built to attack <em>its own escrow.</em></h2></header>
+    <div class="cs-body">
+      <p>Hireforge holds each milestone payment in a Solidity escrow. The classic way to rob a contract like that is re-entrancy: while the contract is in the middle of moving tokens, the token calls back into it and moves them again.</p>
+      <p>The test suite does not argue that this cannot happen. It tries it. A mock token, <code>MaliciousERC20</code>, overrides its transfer functions so that every transfer first calls the escrow's <code>fund</code> function again. The test builds an escrow around that token, switches the attack on, funds a milestone and expects the whole transaction to revert. It is one of 56 Foundry tests on the two contracts.</p>
+      <p>Reading it back shows a limit in the test. The escrow has two defences on that path: a re-entrancy guard on every function that moves funds, and state that is updated before the transfer, so a second <code>fund</code> call would find the milestone already funded. The test expects a revert without naming which error. It proves the attack fails. It does not prove which defence stopped it, so it would still pass if one of the two were removed.</p>
+      <p>The better version pins the exact error, then repeats the attack against the approve and timeout paths.</p>
+      <p class="honest">Honest status: the contracts are tested but have not been deployed to a chain or audited, and there are no fuzz or invariant tests yet. The source is not public yet.</p>
+      <p class="note-src"><b>Source</b> <a class="link" href="work/hireforge.html">Hireforge case study</a></p>
+    </div>
+  </section>
+
+  <section id="staged-release" class="cs-block note reveal">
+    <header><p class="eyebrow">04 · Shipping</p><h2>Releasing after <em>212 days.</em></h2></header>
+    <div class="cs-body">
+      <p>Vault, my paper-trading demo, had two merged pull requests that had never reached the live site: a security fix and a new feature. The site was still serving a build from 212 days earlier, because the hosting project was not connected to the repository, so a merge did not deploy anything.</p>
+      <p>Seven months of change is a bad thing to release in one step, so the release was split into parts that could each be checked.</p>
+      <p>First the backend. The live site's JavaScript was read to confirm which backend deployment it actually called, and the functions were pushed there. The push added three tables and a scheduled job and updated the AI model names; no existing table was changed or removed.</p>
+      <p>Then a staged build. <code>vercel deploy --prod --skip-domain</code> makes a full production build at its own address without moving the public one. Twelve routes were opened on that copy, including the new pages and the health check.</p>
+      <p>Then the switch. <code>vercel promote</code> pointed the public address at the build that had just been checked. The rollback is one promote command naming the previous build, and it is written in that night's build report.</p>
+      <p class="honest">Not verified that night: the new menu by keyboard alone, the new feature end to end (it stays off until its secrets are set), and no second reviewer read the changes before the merge.</p>
+      <p class="note-src"><b>Source</b> <a class="link" href="work/vault.html">Vault case study</a> <a class="link quiet" href="https://github.com/Belchonen123/vault-paper-trading" target="_blank" rel="noopener">Code ↗</a></p>
+    </div>
+  </section>
+
+  <nav class="cs-next" aria-label="See the talks">
+    <a href="speaking.html"><small>The same material, out loud</small><b>Speaking →</b></a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> Ben Tzion Elchonen</span>
+  <span class="foot-links"><a href="index.html">Home</a><a href="speaking.html">Speaking</a><a href="#top">Back to top ↑</a></span>
+</footer>
+
+<script src="case.js"></script>
+</body>
+</html>

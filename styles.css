@@ -413,3 +413,14 @@ a.game { display: block; text-decoration: none; cursor: pointer; }
 .clip .browser:hover { transform: none; }
 .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: var(--surface); }
 .clip figcaption { font: 400 12.5px/1.5 var(--mono); color: var(--muted); margin-top: 10px; }
+
+/* ---------- writing page ---------- */
+.note-index { list-style: none; padding: 0; margin-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); max-width: 760px; }
+.note-index a { display: flex; align-items: baseline; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); text-decoration: none; font: 400 clamp(22px, 2.4vw, 30px)/1.15 var(--serif); letter-spacing: -.01em; transition: color .15s; }
+.note-index a:hover { color: var(--accent); }
+.note-index span { font: 500 13px/1 var(--mono); color: var(--accent); letter-spacing: .06em; }
+.note { scroll-margin-top: 90px; }
+.cs-body pre.snip { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow-x: auto; }
+.cs-body pre.snip code { font: 400 13.5px/1.5 var(--mono); background: none; padding: 0; overflow-wrap: normal; white-space: pre; }
+.cs-body > p.note-src { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; font-size: 15px; }
+.note-src b { font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
