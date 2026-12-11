@@ -1,5 +1,6 @@
 """Backlog item 4 check: each demo clip is small, silent, 10-20 s, and wired into its case study.
-Vault's caption must also say the numbers are simulated.
+Vault's caption must also say the numbers are simulated. Build a Book's must say that it is the
+public home page and that no book is generated in the recording.
 
 Run: python tools/check_clip.py   (exit 0 = all pass). Needs ffprobe on PATH.
 Playback itself is checked in a browser; this covers the files and the markup.
@@ -13,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CLIPS = ROOT / "assets" / "clips"
 LIMIT = 3 * 1024 * 1024
-CLIP_SLUGS = ["open-brain", "vault"]
+CLIP_SLUGS = ["open-brain", "vault", "build-a-book"]
 results = []
 slug = ""
 def check(name, ok):
@@ -61,6 +62,15 @@ for slug in CLIP_SLUGS:
         check("caption says the numbers are simulated", "simulated" in cap.lower())
         recipe = (ROOT / "tools" / "clip.mjs").read_text(encoding="utf-8")
         check("recorder refuses order, alert and watchlist buttons", "FORBIDDEN" in recipe and "buy" in recipe.lower())
+    if slug == "build-a-book":
+        check("caption says it is the public home page", "public home page" in cap)
+        check("caption says no book is generated in the recording", "No book is generated" in cap)
+        check("caption says generating needs an account", "account" in cap)
+        check("caption says the price on the page is not charged", "not charged" in cap)
+        recipe = (ROOT / "tools" / "clip.mjs").read_text(encoding="utf-8")
+        body = recipe.split('"build-a-book": {', 1)[-1].split("\n  },", 1)[0] if '"build-a-book": {' in recipe else "b.click"
+        check("recipe only scrolls (presses nothing)", "b.click" not in body and ".click()" not in body)
+        check("poster is the opening frame, not the pricing section", 'poster: "first"' in body)
 
 for name, ok in results:
     print(("PASS " if ok else "FAIL ") + name)
