@@ -190,6 +190,7 @@ const sectionLinks = `<a href="index.html#work">Work</a>
     <a href="games.html" aria-current="page">Games</a>
     <a href="index.html#more">More</a>
     <a href="speaking.html">Speaking</a>
+    <a href="writing.html">Writing</a>
     <a href="index.html#about">About</a>`;
 
 const desc = "Seven games built in Unity 6 and Unreal Engine 5, with real in-game screenshots, build counts and an honest note on what is unfinished.";

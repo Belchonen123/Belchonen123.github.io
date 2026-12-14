@@ -243,6 +243,11 @@ export const cases = [
       "Ask an image model for twelve pages about the same hedgehog and you get twelve different hedgehogs. For a children's book that is the whole product: the child has to recognize the character on every spread.",
       "Build a Book solves that first, then handles everything else between an idea and a printable file: the reading level, the page-by-page prompts, the cover with real typography, and the bleed and trim boxes a printer expects.",
     ],
+    clip: {
+      host: "buildabook.org", title: "The public home page, top to bottom.",
+      label: "Screen recording of Build a Book's public home page: three sample covers, the four-step flow, the pipeline features and four covers from one series",
+      cap: "Recorded 11 December 2026 from the live site's public home page, in real time. The page scrolls past three sample covers, the four steps, the pipeline features and four covers that share one character. Nothing is pressed. No book is generated in this recording, because making one needs an account. The site's header still carries its working name, Kids Book Generator, and the $14.99 shown on the page is not charged while payments are off. Silent, 18 seconds.",
+    },
     hardTitle: "The demo is easy. The pipeline is the work.",
     hard: [
       { h: "Keeping characters consistent", p: "Every character first gets one reference image: full body, front-facing, plain background. Page generation is blocked until those exist. Each page then sends the reference images for the characters on that page, plus the previous scene, along with the prompt." },

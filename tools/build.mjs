@@ -103,6 +103,7 @@ function page(c, i) {
     <a href="../games.html">Games</a>
     <a href="../index.html#more">More</a>
     <a href="../speaking.html">Speaking</a>
+    <a href="../writing.html">Writing</a>
     <a href="../index.html#about">About</a>
   </nav>
   <div class="nav-end">
@@ -115,6 +116,7 @@ function page(c, i) {
     <a href="../games.html">Games</a>
     <a href="../index.html#more">More</a>
     <a href="../speaking.html">Speaking</a>
+    <a href="../writing.html">Writing</a>
     <a href="../index.html#about">About</a>
   </nav>
 

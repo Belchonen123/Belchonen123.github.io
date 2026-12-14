@@ -3,6 +3,7 @@
 //
 //   node tools/clip.mjs open-brain <scratch-dir>
 //   node tools/clip.mjs vault <scratch-dir>
+//   node tools/clip.mjs build-a-book <scratch-dir>
 //
 // Writes assets/clips/<name>.webm, .mp4 and -poster.webp. The scratch dir holds the throwaway
 // browser profile and the raw frames; keep it outside the repo.
@@ -50,6 +51,29 @@ const recipes = {
       await b.sleep(1500);
       await b.click("button", "1Y");
       await b.sleep(2600);
+    },
+  },
+  // Build a Book's public home page. Making a book needs an account, so this only scrolls:
+  // nothing is pressed. `prepare` runs before recording so lazy images are already loaded.
+  "build-a-book": {
+    url: "https://buildabook.org",
+    settle: 6000,
+    poster: "first",
+    async prepare(b) {
+      await b.ev(`new Promise((done) => { let y = 0; const t = setInterval(() => { y += 600; scrollTo(0, y); if (y > document.documentElement.scrollHeight) { clearInterval(t); scrollTo(0, 0); setTimeout(done, 1200); } }, 250); })`);
+    },
+    async run(b) {
+      const h = (text) => `[...document.querySelectorAll("h2")].find((e) => e.textContent.trim().startsWith(${JSON.stringify(text)}))`;
+      const img = (part) => `document.querySelector('img[src*="${part}"]')`;
+      await b.sleep(1500);
+      await b.scrollTo(img("demo-covers"), 1200);
+      await b.sleep(2400);
+      await b.scrollTo(h("From idea to upload"), 1500);
+      await b.sleep(2200);
+      await b.scrollTo(h("Not a toy demo"), 1500);
+      await b.sleep(2200);
+      await b.scrollTo(img("series-demo"), 1500);
+      await b.sleep(3600);
     },
   },
 };
@@ -103,6 +127,7 @@ try {
   await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false });
   await send("Page.navigate", { url: recipe.url });
   await sleep(recipe.settle);
+  if (recipe.prepare) await recipe.prepare(b);
   await send("Page.startScreencast", { format: "jpeg", quality: 90, maxWidth: W, maxHeight: H, everyNthFrame: 1 });
   const t0 = Date.now();
   await recipe.run(b);
@@ -121,7 +146,7 @@ try {
   // out_range=tv matters: the JPEG frames are full-range, and Chrome refused to decode the full-range VP9 file (checked 2026-12-07).
   ff([...src, "-c:v", "libvpx-vp9", "-crf", "38", "-b:v", "0", "-g", "60", join(out, name + ".webm")]);
   ff([...src, "-c:v", "libx264", "-crf", "30", "-preset", "slow", "-movflags", "+faststart", join(out, name + ".mp4")]);
-  ff(["-i", shots.at(-1).f, "-vf", "scale=960:600:flags=lanczos", "-q:v", "80", join(out, name + "-poster.webp")]);
+  ff(["-i", (recipe.poster === "first" ? shots[0] : shots.at(-1)).f, "-vf", "scale=960:600:flags=lanczos", "-q:v", "80", join(out, name + "-poster.webp")]);
   for (const e of [".webm", ".mp4", "-poster.webp"]) console.log(name + e, statSync(join(out, name + e)).size, "bytes");
   console.log(`frames=${shots.length} seconds=${secs.toFixed(1)}`);
 } finally {
