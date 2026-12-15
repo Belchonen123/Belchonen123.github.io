@@ -34,7 +34,9 @@ check("numbering is 01..N with no gaps", nums == [f"{i:02d}" for i in range(1, l
 books = re.search(r'<ul class="books-list">(.*?)</ul>', html, re.S).group(1)
 check("no 'coming soon' in books", "coming soon" not in books.lower())
 check("no 'second edition' claim", "second edition" not in books.lower())
-check("Receptionist / Follow-Up marked as KDP drafts", "draft" in books.lower() and "The AI Receptionist" in books)
+line = next((l for l in books.split("<li>") if "The AI Receptionist" in l), "")
+check("Receptionist / Follow-Up say published on Amazon, not drafts or in review",
+      "The Follow-Up Engine" in line and "published on Amazon" in line and not re.search(r"draft|review", line, re.I))
 
 # 4. Status honesty
 check("hero no longer says 'almost everything on this page is live'", "Almost everything on this page is live" not in html)
@@ -43,7 +45,10 @@ check("cards without a live link are labelled", "Code only" in js)
 # 5. Stats agree with data.js (repo count 30 checked against GitHub separately)
 live = set(re.findall(r'live: "([^"]+)"', data))
 stat = re.search(r"<dt>(\d+)</dt><dd>live", html)
-check(f"live stat equals unique live links in data.js ({len(live)})", stat and int(stat.group(1)) == len(live))
+check(f"live stat, if shown, equals unique live links in data.js ({len(live)})", not stat or int(stat.group(1)) == len(live))
+cases = re.search(r'<ul class="cases-static">(.*?)</ul>', html, re.S).group(1).count("<li>")
+shown = re.search(r"<dt>(\d+)</dt><dd>featured case studies", html)
+check(f"featured stat equals the case links on the page ({cases})", bool(shown) and int(shown.group(1)) == cases)
 
 # 6. One spine
 check("hero eyebrow names the AI virtual workforce architect", "AI virtual workforce architect" in html)
